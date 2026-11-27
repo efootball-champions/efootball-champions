@@ -1,0 +1,28 @@
+{
+ "name": "أبطال إيفوتبول",
+ "short_name": "أبطال إيفوتبول",
+ "description": "بطولة أبطال إيفوتبول",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "lang": "ar",
+ "dir": "rtl",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#060c1f",
+ "theme_color": "#060c1f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

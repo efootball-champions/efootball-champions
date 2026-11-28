@@ -97,7 +97,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}html{scroll-behavio
 #rgh{font-size:22px;margin-top:8px}
 
 .sf{margin-top:10px;padding:10px;border:1px dashed var(--bd);border-radius:10px}.sf input[type=file]{padding:8px}.sf .pv{max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;display:block}
-.ms{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 0;border-top:1px solid var(--line)}.ms b{flex:1 1 100%}.ok2{color:#5fd08a}.bds{margin:8px 0}.bdc{display:inline-block;border:1px solid var(--acc);border-radius:16px;padding:4px 10px;margin:3px;font-size:14px}.bdn{border:1px solid #d9a920;background:rgba(242,194,48,.1);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}.bdn button{margin-top:6px}.ret .ck{display:none}
+.ms{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 0;border-top:1px solid var(--line)}.ms b{flex:1 1 100%}.ok2{color:#5fd08a}.bds{margin:8px 0}.bdc{display:inline-block;border:1px solid var(--acc);border-radius:16px;padding:4px 10px;margin:3px;font-size:14px}.bdn{border:1px solid #d9a920;background:rgba(242,194,48,.1);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}.bdn button{margin-top:6px}.pfb{display:block;width:100%;text-align:right;margin:4px 0}.pfi{max-width:100%;border-radius:8px;border:1px solid var(--acc)}.ret .ck{display:none}
 .rsc{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:12px;background:var(--panel)}.rsc .shot{width:100%;max-height:260px;object-fit:contain;border-radius:8px;border:1px solid var(--bd);background:#000;cursor:zoom-in;margin-top:6px}
 #zoom{position:fixed;inset:0;z-index:20;background:#000e;display:flex;align-items:center;justify-content:center;padding:8px}#zoom img{max-width:100%;max-height:100%}#zoom[hidden]{display:none}
 .sc{font-size:20px;font-weight:700;color:var(--acc)}
@@ -127,9 +127,9 @@ setTimeout(function(){boot=false;upd()},8000);upd()})();</script>
 <label for="ps" class="sm" style="display:block">دوّر على لاعب بالاسم</label><input id="ps" class="tin" type="search" autocomplete="off" placeholder="اكتب الاسم..."><div id="pr"></div>
 </section></div>
 <div class="view" id="v-results" hidden><section id="tools"><h2>النتايج</h2>
-<div class="tl" id="tl"><div class="tabs" id="tltabs"><button class="tab on" data-t="lg">الدوري</button><button class="tab" data-t="gr">المجموعات</button><button class="tab" data-t="ko">خروج المغلوب</button><button class="tab" data-t="qu">المتأهلين</button><button class="tab" data-t="hof">قاعة المشاهير</button></div>
+<div class="tl" id="tl"><div class="tabs" id="tltabs"><button class="tab on" data-t="lg">الدوري</button><button class="tab" data-t="gr">المجموعات</button><button class="tab" data-t="ko">خروج المغلوب</button><button class="tab" data-t="qu">المتأهلين</button><button class="tab" data-t="hof">قاعة المشاهير</button><button class="tab" data-t="pf">اللاعبين</button></div>
 <div class="row"><div class="sm" id="upd">جاري التحميل...</div><div style="flex:none"><button class="btn" id="rfr" style="margin:0">تحديث</button></div></div>
-<div id="tp-lg"></div><div id="tp-gr" hidden></div><div id="tp-ko" hidden></div><div id="tp-qu" hidden></div><div id="tp-hof" hidden></div>
+<div id="tp-lg"></div><div id="tp-gr" hidden></div><div id="tp-ko" hidden></div><div id="tp-qu" hidden></div><div id="tp-hof" hidden></div><div id="tp-pf" hidden></div>
 </div></section></div>
 <div class="view" id="v-rules" hidden><section id="rules"><h2>قواعد اللعب</h2>
 <div class="stabs" id="rsub"><button type="button" class="stab on" data-rs="q">أسئلة سريعة</button><button type="button" class="stab" data-rs="f">القوانين الكاملة</button></div>
@@ -490,7 +490,7 @@ function load(){var u=$('upd');u.textContent='جاري التحديث...';
   var fn={lg:function(R){return lg(R,0,1)},gr:function(R){return(o.cfg&&o.cfg.wz&&o.cfg.wz.f==='omar')?lg(R,0)+bigT(R):lg(R,ADV)},ko:ko,qu:function(){return qu(objRows(o.lg))}};sk.forEach(function(id){fn[id]=TIES[id]?ko:function(R){return lg(R,0)}});
   var op={};ks.forEach(function(k){var L=document.querySelectorAll('#tp-'+k+' details.fx');op[k]=[];for(var i=0;i<L.length;i++)if(L[i].open)op[k].push(i)});
   ks.forEach(function(k){$('tp-'+k).innerHTML=fn[k](objRows(srcOf(o,k)));var L=document.querySelectorAll('#tp-'+k+' details.fx');op[k].forEach(function(i){if(L[i])L[i].open=true})});
-  try{hofLoad()}catch(e){}var d=new Date();u.textContent='آخر تحديث: '+d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+(FBOK?'':' (بيانات الجهاز ده بس)')}).catch(function(){
+  try{hofLoad();pfLoad()}catch(e){}var d=new Date();u.textContent='آخر تحديث: '+d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+(FBOK?'':' (بيانات الجهاز ده بس)')}).catch(function(){
   ks.forEach(function(k){$('tp-'+k).innerHTML='<p class="warn">مش قادر أجيب البيانات دلوقتي. جرب تدوس "تحديث" بعد شوية.</p>'});u.textContent='فشل التحديث.'})}
 
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#tl'))return;
@@ -548,13 +548,52 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.getAttribute|
 var HOF=null;
 function hofRows(o){var L=[];Object.keys(o||{}).forEach(function(k){var e=o[k];if(e&&typeof e==='object'&&/^[0-9]{1,3}$/.test(k)&&e.w)L.push({ed:+k,w:String(e.w),r:e.r?String(e.r):'',d:e.d?String(e.d):''})});return L.sort(function(a,b){return b.ed-a.ed})}
 function hofLoad(){readColl('honours','').then(function(o){HOF=o||{};hofRender()}).catch(function(){var e=$('tp-hof');if(e&&!HOF)e.innerHTML='<p class="warn">مش قادر أجيب قاعة المشاهير دلوقتي. جرب "تحديث".</p>'})}
-function hofRender(){var el=$('tp-hof');if(!el)return;var L=hofRows(HOF),h='<h3>🏆 قاعة المشاهير</h3>';
- if(!L.length){el.innerHTML=h+'<p class="sm">القاعة لسه فاضية. المنظم هيضيف أبطال النسخ اللي فاتت.</p>';return}
- var C={};L.forEach(function(r){var q=bdK(r.w);(C[q]=C[q]||{n:r.w,e:[]}).e.push(r.ed)});
- var T=Object.keys(C).map(function(q){C[q].e.sort(function(a,b){return a-b});return C[q]}).sort(function(a,b){return b.e.length-a.e.length||a.e[0]-b.e[0]});
- h+='<h4>الأكتر فوزاً بالبطولة</h4><table class="st"><thead><tr><th>#</th><th>اللاعب</th><th>الألقاب</th></tr></thead><tbody>'+T.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(c.n)+'<div class="sm">نسخ: '+c.e.join('، ')+'</div></td><td>'+c.e.length+'</td></tr>'}).join('')+'</tbody></table>';
- h+='<h4>أبطال كل نسخة</h4><table class="st"><thead><tr><th>النسخة</th><th>البطل</th><th>الوصيف</th></tr></thead><tbody>'+L.map(function(r){return '<tr><td>'+r.ed+'</td><td>'+esc(r.w)+(r.d?'<div class="sm">'+esc(r.d)+'</div>':'')+'</td><td>'+(r.r?esc(r.r):'-')+'</td></tr>'}).join('')+'</tbody></table>';
+function hofLink(pid){var d=0,t3=0;hofT(HOF).forEach(function(r){if(r.l&&(','+r.l+',').indexOf(','+pid+',')>=0){if(r.y==='p')d+=r.c;else t3+=r.c}});return {d:d,t:t3}}
+function hofRender(){var el=$('tp-hof');if(!el)return;var M=hofSum(HOF),T=hofT(HOF),R=hofRows(HOF),Q=Object.keys(M).map(function(q){return M[q]}),h='<h3>🏆 قاعة المشاهير</h3>';
+ if(!Q.length&&!T.length){el.innerHTML=h+'<p class="sm">القاعة لسه فاضية. المنظم هيضيف أبطال النسخ اللي فاتت.</p>';return}
+ var NP={};Object.keys(PHF||{}).forEach(function(pid){String((PHF[pid]||{}).h||'').split('|').forEach(function(n){if(n)NP[bdK(n)]=pid})});
+ Q.forEach(function(m){m.tot=m.c+m.e.length});Q.sort(function(a,b){return b.tot-a.tot||(a.n<b.n?-1:1)});
+ if(Q.length)h+='<h4>الأكتر فوزاً بالبطولة (فردي)</h4><table class="st"><thead><tr><th>#</th><th>اللاعب</th><th>الألقاب</th></tr></thead><tbody>'+Q.map(function(m,i){var x=NP[bdK(m.n)],l=x?hofLink(x):null,ex=l&&(l.d||l.t)?'<div class="sm">وكمان: '+(l.d?'زوجي '+l.d:'')+(l.d&&l.t?' • ':'')+(l.t?'3×3 '+l.t:'')+'</div>':'';return '<tr><td>'+(i+1)+'</td><td>'+esc(m.n)+(m.e.length?'<div class="sm">نسخ مسجلة: '+m.e.join('، ')+'</div>':'')+ex+'</td><td>'+m.tot+'</td></tr>'}).join('')+'</tbody></table>';
+ [['p','أبطال الزوجي'],['t','أبطال 3×3']].forEach(function(z){var L=T.filter(function(r){return r.y===z[0]});if(!L.length)return;h+='<h4>'+z[1]+'</h4><table class="st"><thead><tr><th>#</th><th>الفريق</th><th>الألقاب</th></tr></thead><tbody>'+L.map(function(r,i){var ns=r.l?r.l.split(',').filter(function(x){return PF&&PF[x]&&PF[x].n}).map(function(x){return PF[x].n}):[];return '<tr><td>'+(i+1)+'</td><td>'+esc(r.n)+(ns.length?'<div class="sm">ملفات: '+esc(ns.join('، '))+'</div>':'')+'</td><td>'+r.c+'</td></tr>'}).join('')+'</tbody></table>'});
+ if(R.length)h+='<h4>أبطال النسخ المسجلة على الموقع</h4><table class="st"><thead><tr><th>النسخة</th><th>البطل</th><th>الوصيف</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+r.ed+'</td><td>'+esc(r.w)+(r.d?'<div class="sm">'+esc(r.d)+'</div>':'')+'</td><td>'+(r.r?esc(r.r):'-')+'</td></tr>'}).join('')+'</tbody></table>';
  el.innerHTML=h}
+function hofC(o){var c=(o&&o.c)||{},L=[];Object.keys(c).forEach(function(k){var e=c[k];if(e&&e.w&&+e.c>0)L.push({k:k,w:String(e.w),c:+e.c})});return L}
+function hofT(o){var c=(o&&o.t)||{},L=[];Object.keys(c).forEach(function(k){var e=c[k];if(e&&e.n&&(e.y==='p'||e.y==='t'))L.push({k:k,n:String(e.n),y:e.y,c:+e.c||1,l:e.l?String(e.l):''})});return L.sort(function(a,b){return b.c-a.c||(a.n<b.n?-1:1)})}
+function hofSum(o){var M={};hofC(o).forEach(function(r){var q=bdK(r.w);(M[q]=M[q]||{n:r.w,c:0,e:[]}).c+=r.c});hofRows(o).forEach(function(r){var q=bdK(r.w);(M[q]=M[q]||{n:r.w,c:0,e:[]}).e.push(r.ed)});Object.keys(M).forEach(function(q){M[q].e.sort(function(a,b){return a-b})});return M}
+function hofTimes(n){return n===1?'مرة':n===2?'مرتين':n<=10?n+' مرات':n+' مرة'}
+
+/* ===== ملفات اللاعبين (واجهة، بتقرا profiles و phof و profimg و pmap) ===== */
+var PF=null,PHF=null,PFSEL='',PME={};
+function pfEd(pid){var h=PHF&&PHF[pid]&&PHF[pid].h?String(PHF[pid].h).split('|'):[],M=hofSum(HOF),c=0,e=[];h.forEach(function(n){var m=M[bdK(n)];if(m){c+=m.c;m.e.forEach(function(x){if(e.indexOf(x)<0)e.push(x)})}});e.sort(function(a,b){return a-b});return {t:c+e.length,e:e}}
+function pfRows(){return Object.keys(PF||{}).filter(function(k){return /^[a-z0-9]{6,12}$/.test(k)&&PF[k]&&PF[k].n}).map(function(k){var d=pfEd(k);return {id:k,n:String(PF[k].n),e:d.e,t:d.t}})}
+function pfLoad(){PME={};Promise.all([readColl('profiles',''),readColl('phof','')]).then(function(z){PF=z[0]||{};PHF=z[1]||{};pfRender();if(HOF)hofRender()}).catch(function(){var e=$('tp-pf');if(e&&!PF)e.innerHTML='<p class="warn">مش قادر أجيب الملفات دلوقتي. جرب "تحديث".</p>'})}
+function pfList(){var o=$('pfl');if(!o)return;var v=bdK($('pfq')?$('pfq').value:''),R=pfRows();
+ if(!R.length){o.innerHTML='<p class="sm">مفيش ملفات لسه. المنظم بيعملها للاعيبة المسجلين.</p>';return}
+ var L=v?R.filter(function(r){return bdK(r.n).indexOf(v)>=0}):R.filter(function(r){return r.t}).sort(function(a,b){return b.t-a.t});
+ L=L.slice(0,30);o.innerHTML=(v?'':'<p class="sm">اكتب جزء من الاسم، أو اختار من أصحاب الألقاب:</p>')+(L.length?L.map(function(r){return '<button class="btn pfb" type="button" data-pfo="'+r.id+'">'+esc(r.n)+(r.t?' 🏆 '+r.t:'')+'</button>'}).join(''):'<p class="sm">مفيش لاعب بالاسم ده.</p>')}
+function pfRender(){var el=$('tp-pf');if(!el)return;
+ if(PFSEL&&PF&&PF[PFSEL]&&PF[PFSEL].n){var p=PF[PFSEL],d=pfEd(PFSEL);
+  el.innerHTML='<button class="btn" type="button" data-pfb="1">رجوع للقايمة</button><h3>👤 '+esc(p.n)+'</h3>'+(function(){var lk=hofLink(PFSEL),tt=[];if(d.t)tt.push('فردي '+d.t);if(lk.d)tt.push('زوجي '+lk.d);if(lk.t)tt.push('3×3 '+lk.t);return tt.length?'<p>🏆 ألقابه: <b>'+tt.join(' • ')+'</b>'+(d.e.length?'<br><span class="sm">نسخ مسجلة على الموقع: '+d.e.join('، ')+'</span>':'')+'</p>':'<p class="sm">لسه ما كسبش بطولة.</p>'})()+'<h4>التشكيلة</h4><div id="pfimg" class="sm">جاري تحميل التشكيلة...</div>';
+  var pid=PFSEL;fetch(phBase('profimg/'+pid)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){var d=$('pfimg');if(!d||PFSEL!==pid)return;if(typeof v==='string'&&v.indexOf('data:image/jpeg;base64,')===0){d.innerHTML='<img class="pfi" alt="التشكيلة" src="'+v+'">'}else d.textContent='مفيش صورة تشكيلة لسه.'}).catch(function(){var d=$('pfimg');if(d)d.textContent='مش قادر أجيب الصورة.'});return}
+ PFSEL='';var q=$('pfq'),old=q?q.value:'';
+ el.innerHTML='<h3>👤 اللاعبين</h3><p class="sm">ملف كل لاعب: اسمه وألقابه وتشكيلته.</p><input class="t" id="pfq" type="search" placeholder="دوّر باسم اللاعب" value="'+esc(old)+'"><div id="pfl"></div>';pfList()}
+function pfMine(me){var p=me.p,v=PME[p],h='';
+ if(v===undefined){PME[p]=-1;fetch(phBase('pmap/'+p)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(x){PME[p]=(typeof x==='string'&&/^[a-z0-9]{6,12}$/.test(x))?x:0;meRender()}).catch(function(){PME[p]=0});return ''}
+ if(v===-1)return '';
+ h+='<div class="sm">'+(v?'👤 ملفك جاهز. <button class="btn" type="button" data-pfo="'+v+'">افتح ملفي</button>':'ملفك لسه ما اتعملش. المنظم هيعمله.')+'</div>';
+ var sent='';try{sent=localStorage.getItem('efc_hc_'+p)||''}catch(e){}
+ if(sent&&v&&PHF&&PHF[v]&&PHF[v].h){try{localStorage.removeItem('efc_hc_'+p)}catch(e){}sent=''}
+ var M=hofSum(HOF),names=Object.keys(M).map(function(q){return M[q].n}).sort();
+ if(sent)h+='<div class="sm">طلبك إنك "'+esc(sent)+'" من قاعة المشاهير اتبعت للمالك، وهيرد بعد ما يراجعه.</div>';
+ else if(names.length)h+='<details class="fx"><summary>أنا بطل سابق في قاعة المشاهير</summary><label for="hc-n">اختار اسمك زي ما هو في القاعة</label><select id="hc-n">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select><button class="btn" type="button" data-hcs="1">ابعت الطلب للمالك</button><div class="sm">المالك بيراجع كل طلب قبل ما يتضاف للملف.</div><div id="hc-m" class="sm" role="status"></div></details>';
+ return h}
+document.addEventListener('click',function(e){var t=e.target;if(!t.getAttribute)return;
+ var po=t.getAttribute('data-pfo');if(po){PFSEL=po;if(window.efcGo)window.efcGo('results');var b=document.querySelector('#tltabs .tab[data-t="pf"]');if(b)b.click();pfRender();return}
+ if(t.getAttribute('data-pfb')){PFSEL='';pfRender();return}
+ if(t.getAttribute('data-hcr')){var m2=meGet();if(m2){try{localStorage.removeItem('efc_hc_'+m2.p)}catch(x){}meRender()}return}
+ if(t.getAttribute('data-hcs')){var me=meGet(),sel=$('hc-n'),m=$('hc-m');if(!me||!sel||!m)return;var nm=sel.value;m.textContent='جاري الإرسال...';t.disabled=true;
+  fetch(phBase('hclaim/'+me.p)+'.json',{method:'PUT',body:JSON.stringify({n:me.n,c:me.c,h:nm,t:Date.now()})}).then(function(r){if(!r.ok)throw r.status;try{localStorage.setItem('efc_hc_'+me.p,nm)}catch(x){}meRender()}).catch(function(c){t.disabled=false;m.textContent=(c===401||c===403)?'فيه طلب قبل كده مستني المالك، أو الكود اتغيّر. كلم المنظم.':'الإرسال فشل. جرب بعد شوية.'})}});
+document.addEventListener('input',function(e){if(e.target.id==='pfq')pfList()});
 function myMatches(me){var k=pkey(me.n),L=[];TL().forEach(function(T){ALL[T[0]].forEach(function(m){if(!m.a||!m.b||ok(m))return;if(pkey(m.a)===k||pkey(m.b)===k)L.push({t:T[0],tl:T[1],m:m})})});return L}
 var APPR='',WDEF='';
 function welcomeLine(){var e=$('hsub');if(!e)return;if(!WDEF)WDEF=e.textContent;var me=meGet(),r=myReg(),t=WDEF;if(r&&stale(r))r=null;
@@ -568,7 +607,7 @@ function meRender(){meRender0();welcomeLine();try{bdHome()}catch(e){}}
 function meRender0(){var box=$('mine');if(!box)return;if(!FBOK){box.hidden=true;return}box.hidden=false;var me=meGet(),lf=$('mlogin'),ls=$('mlist');
  if(!me){var rw=meRaw();if(rw){lf.hidden=true;ls.hidden=false;ls.innerHTML='<div class="sm">الرقم <b dir="ltr">+'+esc(rw.p)+'</b>: الكود لسه مستني موافقة المنظم أو اتغيّر. جرب تحدّث الصفحة بعد شوية. <button class="lnk" type="button" data-mx="1">خروج</button></div>';return}lf.hidden=false;ls.hidden=true;return}lf.hidden=true;ls.hidden=false;if(MS.open&&$('sf-me'))return;
  var L=myMatches(me),sb=subs(),h='<div class="sm">أهلاً يا <b>'+esc(me.n)+'</b> <button class="lnk" type="button" data-mx="1">مش أنا؟ خروج</button><br>كودك: <b dir="ltr">'+esc(me.c)+'</b> <button class="btn cpb" type="button" data-copy="'+esc(me.c)+'">نسخ الكود</button></div>';
- if(MS.msg)h+='<div class="ok2 sm">'+esc(MS.msg)+'</div>';try{h+=bdMine(me)}catch(e){}
+ if(MS.msg)h+='<div class="ok2 sm">'+esc(MS.msg)+'</div>';try{h+=bdMine(me)}catch(e){}try{h+=pfMine(me)}catch(e){}
  if(!L.length)h+='<p class="sm">مفيش مباريات مستنية نتيجة ليك دلوقتي.</p>';
  L.forEach(function(o){var m=o.m,home=m.a===me.n,away=m.b===me.n,opp=pkey(m.a)===pkey(me.n)?m.b:m.a,key=o.t+'/'+m.i+'/'+me.p,sent=sb[key];
   h+='<div class="ms"><b>'+esc(o.tl)+' | '+esc(m.k)+(!isTK(o.t)&&m.n?' | الجولة '+esc(m.n):'')+'</b><span>ضد '+esc(opp)+'</span>';
@@ -803,7 +842,7 @@ function sqTag(p){if(A.SQ===null||A.SQ===undefined)return '';return A.SQ[p]?' <s
 function sqBtn(p){return '<button class="btn" data-sq="'+esc(p)+'">التشكيلة</button>'}
 function sqOk(p){return A.SQ===null||A.SQ===undefined||A.SQ[p]||confirm('اللاعب ده ما رفعش صورة التشكيلة بالاحتياطي (مطلوبة). تقبله برضه؟')}
 function showSq(p){fetch(E.cfg.dbUrl.replace(/\/$/,'')+'/squad/'+encodeURIComponent(p)+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(v){if(!v){say('مفيش تشكيلة للاعب ده.',1);return}zoomShot(v)}).catch(function(){say('مقدرتش أفتح الصورة.',1)})}
-function loadPh(){return adm('players').then(function(p){A.PH=p||{};return adm('pending')}).then(function(d){A.PD=d||{};return adm('again')}).then(function(g){A.AG=g||{};return adm('codes')}).then(function(c){A.CODES=c||{};return adm('claim')}).then(function(c){A.CL=c||{};return isOwner()&&E.fb?adm('admins'):{}}).then(function(a){A.ADM=a||{};return loadSq().then(loadHf)})}
+function loadPh(){return adm('players').then(function(p){A.PH=p||{};return adm('pending')}).then(function(d){A.PD=d||{};return adm('again')}).then(function(g){A.AG=g||{};return adm('codes')}).then(function(c){A.CODES=c||{};return adm('claim')}).then(function(c){A.CL=c||{};return isOwner()&&E.fb?adm('admins'):{}}).then(function(a){A.ADM=a||{};return loadSq().then(loadHf).then(loadPf)})}
 function genCode(){var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='',u,i;try{u=new Uint8Array(6);crypto.getRandomValues(u)}catch(e){u=[];for(i=0;i<6;i++)u.push(Math.floor(Math.random()*256))}for(i=0;i<6;i++)r+=AL[u[i]%32];return r}
 function okc(c){return typeof c==='string'&&/^[A-Z2-9]{6}$/.test(c)}
 function syncCt(){if(!E.fb)return Promise.resolve(true);var PN=E.byName(A.PH||{}),O={},C={};
@@ -956,6 +995,7 @@ function homePane(){if(A.CFG.wz&&A.CFG.wz.f==='yousef')return yHome();var wz=A.C
 function gInbox(c){return '<div class="gin"><div class="privnote"><b>'+c[0]+'</b>نتايج مستنية<div class="act"><button class="btn" data-at="a6">افتح</button></div></div><div class="privnote"><b>'+c[1]+'</b>طلبات تسجيل<div class="act"><button class="btn" data-at="a5">افتح</button></div></div><div class="privnote"><b>'+c[2]+'</b>طلبات كود<div class="act"><button class="btn" data-at="a5">افتح</button></div></div></div>'}
 function pane(t){if((t==='a7'||t==='a9'||t==='a12')&&!isOwner())t='a0';
  if(t==='a12')return hofPane();
+ if(t==='a13')return pfPane();
  if(t==='a9')return adminsPane();
  if(t==='a1')return '<h4>ابدأ بطولة جديدة</h4><div id="wz" class="privnote">'+wzHtml()+'</div><details class="fx"><summary>إدخال يدوي (الطريقة القديمة)</summary><h4>قرعة الدوري</h4><label>أسماء اللاعبين (اسم في كل سطر)</label><textarea id="an"></textarea><div class="row"><div><label>عدد الدوريات</label><input class="t" id="alc" type="number" inputmode="numeric" value="5" min="1" max="12"></div><div><label>نظام المباريات</label>'+legsSel('alg')+'</div></div><div id="alns">'+names(5)+'</div><button class="btn" data-a="draw1">اعمل القرعة (معاينة)</button><div id="pv1"></div><button class="btn pri" data-a="wr1" hidden id="wr1">احفظ (يمسح تاب الدوري الحالي)</button></details><h4>نتايج الدوري</h4>'+resList('lg');
  if(t==='a2')return gpBox()+bigAdmin()+'<details class="fx"><summary>إدخال يدوي (الطريقة القديمة)</summary><h4>قرعة المجموعات</h4><div class="row"><div><label>عدد المتأهلين</label><input class="t" id="aq" type="number" inputmode="numeric" value="32"></div><div><label>الأوائل من كل دوري</label><input class="t" id="aqn" type="number" inputmode="numeric" value="6"></div></div><button class="btn" data-a="qual">هات المتأهلين من الدوري</button><label>أسماء المتأهلين (تقدر تعدلها)</label><textarea id="agn"></textarea><div class="row"><div><label>عدد المجموعات</label><input class="t" id="agc" type="number" inputmode="numeric" value="8" min="1" max="32"></div><div><label>نظام المباريات</label>'+legsSel('agl')+'</div></div><button class="btn" data-a="draw2">اعمل القرعة (معاينة)</button><div id="pv2"></div><button class="btn pri" data-a="wr2" hidden id="wr2">احفظ (يمسح تاب المجموعات الحالي)</button></details><h4>نتايج المجموعات</h4>'+resList('gr');
@@ -1034,10 +1074,34 @@ function bdGroups(BB,k,n){var B=BB.filter(function(b){return b.k===k}),G=[],x;
 
 function hofRows(o){var L=[];Object.keys(o||{}).forEach(function(k){var e=o[k];if(e&&typeof e==='object'&&/^[0-9]{1,3}$/.test(k)&&e.w)L.push({ed:+k,w:String(e.w),r:e.r?String(e.r):'',d:e.d?String(e.d):''})});return L.sort(function(a,b){return b.ed-a.ed})}
 function loadHf(){A.HF={};if(!E.fb)return Promise.resolve();return E.coll('honours','').then(function(o){A.HF=o||{}}).catch(function(){A.HF=null})}
-function hofPane(){var L=hofRows(A.HF),h='<h4>قاعة المشاهير</h4><p class="sm">أبطال النسخ اللي فاتت. بتظهر للكل في تاب "قاعة المشاهير" في النتايج. المالك بس هو اللي يعدل هنا.</p>';
+function hcClean(l){return l.replace(/[\u200b\u200e\u200f\u2060\ufeff]/g,'').replace(/🏆/g,' ').replace(/\s+/g,' ').trim()}
+function hcLine(l,def){l=hcClean(l);if(!l)return null;var m=/^(.+?)\s*(?:[|،]\s*|[xX×]\s*)(\d{1,3})$/.exec(l);if(m)return {n:m[1].trim(),c:+m[2]};return def?{n:l,c:def}:{n:l,c:0}}
+function hcKey(n){return bdK(n).replace(/[.$#\[\]\/]/g,'_').slice(0,50)}
+function hfPatch(o,done){say('جاري الحفظ...');pfPatch(o).then(function(){return loadHf()}).then(function(){say(done);var y=window.scrollY;panel();window.scrollTo(0,y);refreshLoad()}).catch(function(){say('الحفظ فشل. اتأكد من الاتصال، أو إنك دخلت بحساب المالك.',1)})}
+function hofSaveC(){if(!isOwner())return;var o={},n=0,bad=0;(($('hc-t')||{}).value||'').split(/\n/).forEach(function(l){var r=hcLine(l,0);if(!r)return;if(!r.n||r.n.length>40||r.c<1||r.c>99){bad++;return}var k=hcKey(r.n);o['honours/c/'+k+'/w']=r.n;o['honours/c/'+k+'/c']=r.c;n++});
+ if(!n){say(bad?'السطور مش مظبوطة. الشكل: اسم | عدد (مثلاً El Hadary | 11).':'الصق سطر واحد على الأقل.',1);return}
+ if(bad&&!confirm('فيه '+bad+' سطر مش مظبوط هيتتجاهل. تكمل؟'))return;hfPatch(o,'اتحفظ عدد '+n+' لاعب.')}
+function hofSaveT(y){if(!isOwner())return;var o={},n=0,bad=0;(($(y==='p'?'ht-p':'ht-t')||{}).value||'').split(/\n/).forEach(function(l){var r=hcLine(l,1);if(!r)return;if(!r.n||r.n.length>60||r.c<1||r.c>99){bad++;return}var k=y+'_'+hcKey(r.n);o['honours/t/'+k+'/n']=r.n;o['honours/t/'+k+'/y']=y;o['honours/t/'+k+'/c']=r.c;n++});
+ if(!n){say('الصق سطر واحد على الأقل. الشكل: اسم الفريق | عدد (العدد اختياري).',1);return}
+ if(bad&&!confirm('فيه '+bad+' سطر مش مظبوط هيتتجاهل. تكمل؟'))return;hfPatch(o,'اتحفظ '+n+' فريق.')}
+function hofDelK(kind,k){if(!isOwner())return;var e=((A.HF||{})[kind]||{})[k];if(!e)return;if(!confirm('تمسح '+(e.w||e.n)+' من القاعة؟'))return;var o={};o['honours/'+kind+'/'+k]=null;hfPatch(o,'اتمسح.')}
+function hofLinkT(k){if(!isOwner())return;var e=((A.HF||{}).t||{})[k];if(!e)return;var v=bdK((prompt('اكتب جزء من اسم اللاعب (صاحب الملف) اللي عايز تربطه بـ "'+e.n+'":')||'').trim());if(!v)return;
+ var L=Object.keys(A.PFL||{}).filter(function(x){return A.PFL[x]&&A.PFL[x].n&&bdK(A.PFL[x].n).indexOf(v)>=0});
+ if(!L.length){say('مفيش ملف بالاسم ده. اعمل ملفات اللاعيبة الأول.',1);return}
+ if(L.length>1){say('فيه '+L.length+' ملفات قريبة: '+L.slice(0,5).map(function(x){return A.PFL[x].n}).join('، ')+'. اكتب اسم أدق.',1);return}
+ var cur=e.l?String(e.l).split(','):[];if(cur.indexOf(L[0])>=0){say('مربوط بالفعل.');return}
+ if(!confirm('تربط "'+e.n+'" بملف '+A.PFL[L[0]].n+'؟'))return;cur.push(L[0]);var o={};o['honours/t/'+k+'/l']=cur.join(',');hfPatch(o,'اتربط الفريق بملف '+A.PFL[L[0]].n+'.')}
+function hofUnlink(z){if(!isOwner())return;var p=z.split('|'),e=((A.HF||{}).t||{})[p[0]];if(!e)return;var cur=String(e.l||'').split(',').filter(function(x){return x&&x!==p[1]}),o={};o['honours/t/'+p[0]+'/l']=cur.length?cur.join(','):null;hfPatch(o,'اتشال الربط.')}
+function hofPane(){var h='<h4>قاعة المشاهير</h4><p class="sm">المالك بس هو اللي يعدل هنا. بتظهر للكل في تاب "قاعة المشاهير" في النتايج. الفردي والزوجي و3×3 جداول منفصلة، والأسماء بتتسجل زي ما تكتبها بالظبط (من غير دمج).</p>';
  if(A.HF===null)h+='<p class="warn">مش قادر أقرا القاعة دلوقتي. حدّث الصفحة.</p>';
- var ch=gChamp(),ed=A.CFG.ed;if(ch&&ed&&!(A.HF&&A.HF[ed]))h+='<div class="privnote"><b>بطل البطولة الحالية: '+esc(ch)+'</b><div class="sm">نسخة '+esc(ed)+'. دوس عشان يتضاف للقاعة.</div><button class="btn pri" data-hfc="1">ضيف '+esc(ch)+' للقاعة</button></div>';
- h+='<label>ضيف أو عدّل نسخ (سطر لكل نسخة)</label><textarea id="hf-t" rows="6" placeholder="46 | اسم البطل | الوصيف (اختياري)&#10;45 | اسم البطل"></textarea><div class="sm">رقم النسخة | اسم البطل | الوصيف (اختياري) | ملاحظة (اختياري). لو النسخة موجودة هتتبدل.</div><button class="btn pri" data-hfs="1">احفظ</button>';
+ var C=hofC(A.HF).sort(function(a,b){return b.c-a.c||(a.w<b.w?-1:1)}),T=hofT(A.HF),L=hofRows(A.HF);
+ h+='<h4>الألقاب القديمة (عدد بس)</h4><div class="sm">سطر لكل لاعب: اسم | عدد. بيقبل كمان الشكل بتاع واتساب: El Hadary 🏆x11. لو الاسم موجود بيتبدل عدده.</div><textarea id="hc-t" rows="6" placeholder="El Hadary | 11&#10;Waleed Hamada | 8"></textarea><button class="btn pri" data-hcc="1">احفظ الأعداد</button>';
+ h+='<details class="fx"><summary>الأعداد المسجلة ('+C.length+')</summary>'+(C.length?C.map(function(r){return '<div class="phr"><span>'+esc(r.w)+' | '+r.c+'</span><button class="btn dn" data-hdk="c|'+esc(r.k)+'">مسح</button></div>'}).join(''):'<p class="sm">لسه مفيش.</p>')+'</details>';
+ [['p','أبطال الزوجي','ht-p'],['t','أبطال 3×3','ht-t']].forEach(function(z){var X=T.filter(function(r){return r.y===z[0]});
+  h+='<h4>'+z[1]+'</h4><div class="sm">سطر لكل فريق: اسم الفريق | عدد (العدد اختياري، الافتراضي 1).</div><textarea id="'+z[2]+'" rows="3"></textarea><button class="btn pri" data-htp="'+z[0]+'">احفظ '+z[1]+'</button>'+(X.length?X.map(function(r){var ns=r.l?r.l.split(',').filter(function(x){return A.PFL&&A.PFL[x]}).map(function(x){return '<button class="btn" data-htu="'+esc(r.k)+'|'+x+'">'+esc(A.PFL[x].n)+' ✕</button>'}).join(''):'';return '<div class="phr"><span>'+esc(r.n)+' | '+r.c+'</span><button class="btn" data-htl="'+esc(r.k)+'">اربط بلاعب</button><button class="btn dn" data-hdk="t|'+esc(r.k)+'">مسح</button>'+(ns?'<div class="sm">مربوط: '+ns+'</div>':'')+'</div>'}).join(''):'')});
+ var ch=gChamp(),ed=A.CFG.ed;h+='<h4>نسخ مسجلة على الموقع (من 47)</h4><p class="sm">البطل اللي بيتسجل هنا بيتضاف على عدد ألقابه القديمة.</p>';
+ if(ch&&ed&&!(A.HF&&A.HF[ed]))h+='<div class="privnote"><b>بطل البطولة الحالية: '+esc(ch)+'</b><div class="sm">نسخة '+esc(ed)+'. دوس عشان يتضاف للقاعة.</div><button class="btn pri" data-hfc="1">ضيف '+esc(ch)+' للقاعة</button></div>';
+ h+='<label>ضيف أو عدّل نسخ (سطر لكل نسخة)</label><textarea id="hf-t" rows="4" placeholder="47 | اسم البطل | الوصيف (اختياري)"></textarea><div class="sm">رقم النسخة | اسم البطل | الوصيف (اختياري) | ملاحظة (اختياري). لو النسخة موجودة هتتبدل.</div><button class="btn pri" data-hfs="1">احفظ</button>';
  h+='<h4>النسخ المسجلة ('+L.length+')</h4>'+(L.length?L.map(function(r){return '<div class="phr"><span>'+r.ed+' | '+esc(r.w)+(r.r?' (وصيف: '+esc(r.r)+')':'')+'</span><button class="btn" data-hfe="'+r.ed+'">تعديل</button><button class="btn dn" data-hfd="'+r.ed+'">مسح</button></div>'}).join(''):'<p class="sm">لسه مفيش نسخ.</p>');
  return h}
 function hfRun(jobs,done){say('جاري الحفظ...');function run(){return jobs.reduce(function(pr,j){return pr.then(function(){return E.put('honours',j[0],j[1],TOK)})},Promise.resolve())}
@@ -1052,6 +1116,44 @@ function hofSave(){if(!isOwner())return;var t=($('hf-t')||{}).value||'',jobs=[],
 function hofDel(k){if(!isOwner())return;var e=(A.HF||{})[k];if(!e)return;if(!confirm('تمسح نسخة '+k+' ('+e.w+') من القاعة؟'))return;hfRun([[k,null]],'اتمسحت نسخة '+k+'.')}
 function hofEdit(k){var e=(A.HF||{})[k],t=$('hf-t');if(!e||!t)return;t.value=k+' | '+e.w+(e.r||e.d?' | '+(e.r||''):'')+(e.d?' | '+e.d:'');t.focus()}
 function hofCur(){if(!isOwner())return;var ch=gChamp(),ed=A.CFG.ed;if(!ch||!/^[0-9]{1,3}$/.test(String(ed)))return;hfRun([[String(+ed),{w:ch}]],'اتضاف '+ch+' كبطل نسخة '+ed+'.')}
+
+function hofC(o){var c=(o&&o.c)||{},L=[];Object.keys(c).forEach(function(k){var e=c[k];if(e&&e.w&&+e.c>0)L.push({k:k,w:String(e.w),c:+e.c})});return L}
+function hofT(o){var c=(o&&o.t)||{},L=[];Object.keys(c).forEach(function(k){var e=c[k];if(e&&e.n&&(e.y==='p'||e.y==='t'))L.push({k:k,n:String(e.n),y:e.y,c:+e.c||1,l:e.l?String(e.l):''})});return L.sort(function(a,b){return b.c-a.c||(a.n<b.n?-1:1)})}
+function hofSum(o){var M={};hofC(o).forEach(function(r){var q=bdK(r.w);(M[q]=M[q]||{n:r.w,c:0,e:[]}).c+=r.c});hofRows(o).forEach(function(r){var q=bdK(r.w);(M[q]=M[q]||{n:r.w,c:0,e:[]}).e.push(r.ed)});Object.keys(M).forEach(function(q){M[q].e.sort(function(a,b){return a-b})});return M}
+function hofTimes(n){return n===1?'مرة':n===2?'مرتين':n<=10?n+' مرات':n+' مرة'}
+
+function pfId(){var AL='abcdefghijkmnpqrstuvwxyz23456789',s='',u,i;try{u=new Uint8Array(8);crypto.getRandomValues(u)}catch(e){u=[];for(i=0;i<8;i++)u.push(Math.floor(Math.random()*256))}for(i=0;i<8;i++)s+=AL[u[i]%32];return s}
+function loadPf(){A.PFL={};A.PM={};A.PHF={};A.HC={};if(!E.fb)return Promise.resolve();return Promise.all([adm('profiles'),adm('pmap'),adm('phof'),adm('hclaim')]).then(function(z){A.PFL=z[0]||{};A.PM=z[1]||{};A.PHF=z[2]||{};A.HC=z[3]||{}}).catch(function(){})}
+function pfPatch(o){return rsAuth(function(){return fetch(E.cfg.dbUrl.replace(/\/$/,'')+'/.json?auth='+encodeURIComponent(TOK),{method:'PATCH',body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw r.status;return 1})})}
+function pfSqFetch(p){return fetch(E.cfg.dbUrl.replace(/\/$/,'')+'/squad/'+p+'.json?auth='+encodeURIComponent(TOK),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){return typeof v==='string'&&v.indexOf('data:image/jpeg;base64,')===0?v:null}).catch(function(){return null})}
+function hcInfo(name){return hofSum(A.HF)[bdK(name)]||null}
+function hcTxt(m){return m?('ألقاب قديمة: '+m.c+(m.e.length?'، نسخ مسجلة: '+m.e.join('، '):'')):'مفيش في القاعة'}
+function pfPane(){var P=A.PH||{},pk=Object.keys(P),have=pk.filter(function(p){return A.PM[p]}).length,none=pk.length-have,hk=Object.keys(A.HC||{}),h='<h4>ملفات اللاعبين</h4><p class="sm">كل لاعب مسجل ليه ملف دايم (اسمه وتشكيلته وألقابه). بيفضل بعد نهاية البطولة. الملف بيتعرف برقم عشوائي مش برقم الواتساب.</p>';
+ h+='<div class="privnote"><b>'+Object.keys(A.PFL||{}).length+' ملف</b><div class="sm">اللاعيبة المسجلين دلوقتي: '+pk.length+'. من غير ملف: '+none+'.</div></div>';
+ h+='<div class="act"><button class="btn pri" data-pfa="new"'+(none?'':' disabled')+'>اعمل ملفات للي من غير ملف ('+none+')</button><button class="btn" data-pfa="names">حدّث الأسماء</button><button class="btn" data-pfa="sq">حدّث صور التشكيلات</button></div>';
+ h+='<h4>طلبات "أنا بطل سابق" ('+hk.length+')</h4>';
+ h+=hk.length?hk.map(function(p){var c=A.HC[p]||{},inf=hcInfo(c.h||'');return '<div class="phr"><span>'+esc(c.n||'')+' بيقول إنه <b>'+esc(c.h||'')+'</b> ('+hcTxt(inf)+')</span>'+(isOwner()?'<button class="btn pri" data-hca="'+esc(p)+'">قبول</button><button class="btn dn" data-hcx="'+esc(p)+'">رفض</button>':'<span class="sm">المالك بس اللي يرد</span>')+'</div>'}).join(''):'<p class="sm">مفيش طلبات.</p>';
+ return h}
+function pfSay(t,e){say(t,e)}
+function pfAct(kind){if(!E.fb){say('محتاج اتصال بقاعدة البيانات.',1);return}var P=A.PH||{},pk=Object.keys(P),now=Date.now(),i=0,todo;
+ if(kind==='new')todo=pk.filter(function(p){return !A.PM[p]});else todo=pk.filter(function(p){return A.PM[p]});
+ if(!todo.length){say('مفيش حاجة تتعمل.');return}
+ if(kind==='sq'&&!confirm('ده هينسخ صور '+todo.length+' تشكيلة. ممكن ياخد وقت. تكمل؟'))return;
+ function step(){if(i>=todo.length)return Promise.resolve();var p=todo[i++],pid=A.PM[p]||pfId(),o={},pr=Promise.resolve();say('جاري الشغل... '+i+' من '+todo.length);
+  if(kind==='new'||kind==='names'){o['profiles/'+pid+'/n']=String(P[p].n).slice(0,40);if(kind==='new'){o['profiles/'+pid+'/t']=now;o['pmap/'+p]=pid}}
+  if(kind==='names'&&!(A.PFL||{})[pid])return step();
+  var wantSq=(kind==='new'||kind==='sq')&&A.SQ&&A.SQ[p];
+  return pfPatch(o).then(function(){if(kind==='new')A.PM[p]=pid;return wantSq?pfSqFetch(p).then(function(img){return img?pfPatch(function(){var z={};z['profimg/'+pid]=img;return z}()):1}):1}).then(step)}
+ step().then(function(){return loadPf()}).then(function(){say('تمام. اتعمل/اتحدّث '+todo.length+' لاعب.');var y=window.scrollY;panel();window.scrollTo(0,y);refreshLoad()}).catch(function(){loadPf().then(function(){say('الشغل وقف في النص. اتأكد من الاتصال وجرب تاني، اللي خلص اتحفظ.',1);panel()})})}
+function hcAct(p,ok){if(!isOwner())return;var c=(A.HC||{})[p];if(!c)return;
+ if(!ok){if(!confirm('ترفض طلب '+c.n+'؟'))return;pfPatch(function(){var z={};z['hclaim/'+p]=null;return z}()).then(function(){return loadPf()}).then(function(){say('اترفض الطلب.');panel()}).catch(function(){say('الرفض فشل.',1)});return}
+ var inf=hcInfo(c.h||'');if(!inf){say('الاسم ده مش في قاعة المشاهير. عدّل القاعة الأول.',1);return}
+ if(!confirm('تقبل إن '+c.n+' هو '+c.h+' ('+hcTxt(inf)+')؟'))return;
+ var pid=A.PM[p]||pfId(),o={};
+ if(!A.PM[p]){o['profiles/'+pid+'/n']=String(c.n).slice(0,40);o['profiles/'+pid+'/t']=Date.now();o['pmap/'+p]=pid}
+ var cur=String(((A.PHF||{})[pid]||{}).h||''),hs=cur?cur.split('|'):[];if(hs.indexOf(c.h)<0)hs.push(c.h);var hj=hs.join('|');if(hj.length>120){say('الأسماء كتير على الملف ده.',1);return}
+ o['phof/'+pid+'/h']=hj;o['hclaim/'+p]=null;say('جاري الحفظ...');
+ pfPatch(o).then(function(){return A.SQ&&A.SQ[p]&&!A.PM[p]?pfSqFetch(p).then(function(img){return img?pfPatch(function(){var z={};z['profimg/'+pid]=img;return z}()):1}):1}).then(function(){return loadPf()}).then(function(){say('اتقبل الطلب واتضافت الألقاب للملف.');var y=window.scrollY;panel();window.scrollTo(0,y);refreshLoad()}).catch(function(){say('الحفظ فشل. جرب تاني.',1)})}
 function cdRead(){var S=A.CD;['mode','src','k','n','ed','from','to','champ'].forEach(function(f){var e=$('cd-'+f);if(e)S[f]=e.value});return S}
 function cdMatches(S,k){var out=A.D[S.src].filter(function(m){return m.k===k&&(isTie(S.src)||+m.n===+S.n)&&(m.a||m.b)});if(isTie(S.src))out.sort(function(a,b){return +a.n-+b.n});return out}
 function cdLogo(){return document.querySelector('img[src^="data:image/jpeg"]')}
@@ -1111,7 +1213,7 @@ function isAdv(t){return ADVT.some(function(x){return x[0]===t})}
 function enterAdmin(){return roleCheck().then(function(){return E.read()}).then(function(o){A.D={lg:toRows(arr(o.lg).map(arr)),gr:toRows(arr(o.gr).map(arr)),ko:toRows(arr(o.ko).map(arr))};stLoad(o);A.CFG={open:(o.cfg&&(o.cfg.open===0||o.cfg.open==='0'))?0:1,ed:(o.cfg&&o.cfg.ed!=null)?String(o.cfg.ed):'',wz:(o.cfg&&o.cfg.wz)||null};A.msg='';return loadPh().then(loadRs).then(function(){relBusy();var t=$('tst');if(t)t.className='';panel()})})}
 function resume(){var ss=sessGet();if(!E.fb||!ss)return Promise.resolve(0);A.rt=ss.rt;AEMAIL=ss.e||'';try{var st=JSON.parse(localStorage.getItem('efc_atab')||'null');if(st&&/^a\d+$/.test(st.t)){A.tab=st.t;A.adv=st.a?1:0;A.gs=/^[a-z]{2,12}$/.test(st.g||'')?st.g:''}}catch(e){}
  return refreshTok().then(function(){$('adBox').hidden=false;return enterAdmin()}).then(function(){return 1}).catch(function(x){if(x==='sess'||x==='role')sessClear();return 0})}
-function panel(){try{localStorage.setItem('efc_atab',JSON.stringify({t:A.tab,a:A.adv,g:A.gs}))}catch(e){}if(isAdv(A.tab))A.adv=1;var T=[['a0','البطولة'],['a11','إنشاء بطولة'],['a6','النتايج المبعوتة'+bdg(A.RS.length)],['a5','التسجيل والأرقام'+bdg(pendCount())],['a8','كروت للنشر'],['a4','تصحيح اسم']].concat(isOwner()?[['a9','المنظمين'],['a12','قاعة المشاهير'],['a7','نهاية البطولة']]:[]).concat([['adv','متقدم '+(A.adv?'▲':'▼')]]);
+function panel(){try{localStorage.setItem('efc_atab',JSON.stringify({t:A.tab,a:A.adv,g:A.gs}))}catch(e){}if(isAdv(A.tab))A.adv=1;var T=[['a0','البطولة'],['a11','إنشاء بطولة'],['a6','النتايج المبعوتة'+bdg(A.RS.length)],['a5','التسجيل والأرقام'+bdg(pendCount())],['a8','كروت للنشر'],['a4','تصحيح اسم'],['a13','ملفات اللاعبين'+bdg(Object.keys(A.HC||{}).length)]].concat(isOwner()?[['a9','المنظمين'],['a12','قاعة المشاهير'],['a7','نهاية البطولة']]:[]).concat([['adv','متقدم '+(A.adv?'▲':'▼')]]);
  $('adBox').innerHTML=orgWel()+cfgBox()+(isAdv(A.tab)?stageBanner():'')+(A.RS.length&&A.tab!=='a6'&&A.tab!=='a0'?'<div class="privnote"><b>فيه '+A.RS.length+' نتيجة مستنية مراجعتك.</b><div class="act"><button class="btn pri" data-at="a6">افتح النتايج المبعوتة</button></div></div>':'')+'<div class="tabs" id="adtabs">'+T.map(function(x){return '<button class="tab'+(A.tab===x[0]?' on':'')+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+(A.adv?'<div class="tabs" id="advtabs">'+ADVT.map(function(x){return '<button class="tab'+(A.tab===x[0]?' on':'')+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><p class="sm">الشاشات القديمة. بتشتغل على نفس البيانات، ومتاحة لو احتجت تعدل حاجة بإيدك.</p>':'')+'<div id="admsg">'+A.msg+'</div><div id="adp">'+pane(A.tab)+'</div><hr><button class="btn dn" data-a="out">خروج</button>';if(A.tab==='a6')loadShots();if(A.tab==='a8')cardRender()}
 function login(){if(E.fb&&sessGet()&&!A.nores){$('adBox').hidden=false;$('adBox').innerHTML='<p class="sm">جاري الدخول...</p>';resume().then(function(ok){if(!ok){A.nores=1;loginForm();A.nores=0}});return}loginForm()}
 function loginForm(){$('adBox').hidden=false;var first=!E.fb&&!localStorage.getItem('efc_pinh');
@@ -1209,6 +1311,8 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.c
  var cx=t.getAttribute('data-clx');if(cx){if(!confirm('ترفض طلب الكود ده؟'))return;runOps([['claim',cx,null]],'اترفض الطلب.');return}
  var cc=t.getAttribute('data-cc');if(cc&&!isOwner())return;if(cc){if(!confirm('تمسح كود اللاعب ده؟ مش هيقدر يبعت نتايج لحد ما يطلب كود جديد.'))return;runOps([['codes',cc,null]],'اتمسح الكود.');return}
  var rn=t.getAttribute('data-rn');if(rn){renPl(rn);return}
+ if(t.getAttribute('data-hcc')){hofSaveC();return}var htp=t.getAttribute('data-htp');if(htp){hofSaveT(htp);return}var hdk=t.getAttribute('data-hdk');if(hdk){var hz=hdk.split('|');hofDelK(hz[0],hz.slice(1).join('|'));return}var htl=t.getAttribute('data-htl');if(htl){hofLinkT(htl);return}var htu=t.getAttribute('data-htu');if(htu){hofUnlink(htu);return}
+ var pa=t.getAttribute('data-pfa');if(pa){pfAct(pa);return}var hca=t.getAttribute('data-hca');if(hca){hcAct(hca,1);return}var hcx=t.getAttribute('data-hcx');if(hcx){hcAct(hcx,0);return}
  if(t.getAttribute('data-hfs')){hofSave();return}if(t.getAttribute('data-hfc')){hofCur();return}var hd=t.getAttribute('data-hfd');if(hd){hofDel(hd);return}var he=t.getAttribute('data-hfe');if(he){hofEdit(he);return}
  var oa=t.getAttribute('data-oadd');if(oa){addOrg();return}
  var om=t.getAttribute('data-orm');if(om){rmOrg(om);return}
@@ -1247,7 +1351,7 @@ if(on&&!was){show('admin')}if(!on&&was){}}
 try{new MutationObserver(orgCheck).observe($('adBox'),{childList:true,subtree:true,attributes:true,characterData:true})}catch(e){}
 show(location.hash.slice(1)||'home');
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=42;
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=43;
 (function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var busy=0;
 function chk(){if(busy)return;busy=1;try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var EFC_BUILD=(\d+);/.exec(t||'');busy=0;if(!m)return;var n=+m[1];if(n<=EFC_BUILD)return;
  var k='efc_rl',done=0;try{done=+sessionStorage.getItem(k)||0}catch(e){}if(done>=n)return;

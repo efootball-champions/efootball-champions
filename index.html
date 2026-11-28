@@ -369,11 +369,13 @@ function bigT(R){var ms=R.filter(function(m){return m.a&&m.b});if(!ms.length)ret
  return h+'</div>'}
 function winner(m){if(!m.a||!m.b)return 0;if(ok(m)){var x=+m.x,y=+m.y;if(x>y)return 1;if(y>x)return 2}
  if(m.nt){var ia=m.nt.indexOf(m.a),ib=m.nt.indexOf(m.b);if(ia>=0&&ib<0)return 1;if(ib>=0&&ia<0)return 2}return 0}
-function ko(R){var O=[],M={};R.forEach(function(m){var k=m.k||'-';if(!M[k]){M[k]=[];O.push(k)}M[k].push(m)});
+function tw(m1,m2){if(!m1||!m1.a||!m1.b||!m2||!ok(m1)||!ok(m2))return {d:0,w:''};var ga=+m1.x+ +m2.y,gb=+m1.y+ +m2.x,w='';if(ga>gb)w=m1.a;else if(gb>ga)w=m1.b;else if(m2.nt){var ia=m2.nt.indexOf(m1.a),ib=m2.nt.indexOf(m1.b);if(ia>=0&&ib<0)w=m1.a;else if(ib>=0&&ia<0)w=m1.b}return {d:1,ga:ga,gb:gb,w:w,tie:ga===gb}}
+function ko(R){var O=[],M={};R.forEach(function(m){var k=String(m.k||'-'),b=k.replace(/ - (الذهاب|الإياب)$/,'');if(!M[b]){M[b]={l1:[],l2:[]};O.push(b)}(/ - الإياب$/.test(k)?M[b].l2:M[b].l1).push(m)});
  if(!O.length)return '<p class="sm">لسه مفيش بيانات هنا، هتظهر أول ما تتسجل.</p>';var h='',champ='';
- O.forEach(function(k,ri){h+='<div class="rd"><h4>'+esc(k)+'</h4>';M[k].forEach(function(m){var w=winner(m);
-  h+='<div class="km">'+mrow(m,w===1,w===2)+(m.nt?'<div class="nt">'+esc(m.nt)+'</div>':'')+'</div>';
-  if(ri===O.length-1&&M[k].length===1&&w)champ=w===1?m.a:m.b});h+='</div>'});
+ O.forEach(function(k,ri){var G=M[k];h+='<div class="rd"><h4>'+esc(k)+(G.l2.length?' <span class="sm">(ذهاب وإياب)</span>':'')+'</h4>';
+ if(!G.l2.length){G.l1.forEach(function(m){var w=winner(m);h+='<div class="km">'+mrow(m,w===1,w===2)+(m.nt?'<div class="nt">'+esc(m.nt)+'</div>':'')+'</div>';if(ri===O.length-1&&G.l1.length===1&&w)champ=w===1?m.a:m.b})}
+ else G.l1.forEach(function(m1,i){var m2=G.l2[i],t=tw(m1,m2);h+='<div class="km"><div class="sm">الذهاب</div>'+mrow(m1,0,0)+'<div class="sm">الإياب</div>'+(m2?mrow(m2,0,0):'')+(t.d?'<div class="nt">المجموع: '+(t.w===m1.a?'<b>'+esc(m1.a)+'</b>':esc(m1.a))+' '+t.ga+' - '+t.gb+' '+(t.w===m1.b?'<b>'+esc(m1.b)+'</b>':esc(m1.b))+(t.tie?(t.w?' | '+esc(m2.nt):' | المجموع متعادل: استنى الإضافي والترجيح'):'')+'</div>':'')+'</div>'});
+ h+='</div>'});
  if(champ)h+='<div class="champ">البطل: '+esc(champ)+'</div>';return h}
 /* ===== التخزين: Firebase لو متظبط، وإلا على الجهاز بس ===== */
 var FBOK=!!(FB.apiKey&&FB.dbUrl);
@@ -598,12 +600,21 @@ function say(t,e){A.msg=t?'<div class="'+(e?'er':'ok')+'">'+esc(t)+'</div>':'';v
  else{relBusy();toast(e?'❌ '+t:'تم ✅ '+t,e?'er':'ok')}}
 function legsSel(id){return '<select id="'+id+'"><option value="1">مرة واحدة</option><option value="2">ذهاب وإياب</option></select>'}
 /* knockout */
+function koBase(k){return String(k).replace(/ - (الذهاب|الإياب)$/,'')}
+function isL2(m){return / - الإياب$/.test(m.k)}
+function koRounds(){var O=[],M={};A.D.ko.forEach(function(m){var b=koBase(m.k);if(!M[b]){M[b]={name:b,l1:[],l2:[]};O.push(M[b])}(isL2(m)?M[b].l2:M[b].l1).push(m)});return O}
+function tieAgg(m1,m2){if(!m1||!m2||!m1.a||!m1.b||!rkOk(m1)||!rkOk(m2))return null;var ga=+m1.x+ +m2.y,gb=+m1.y+ +m2.x;return {ga:ga,gb:gb,tie:ga===gb}}
+function tieWin(m1,m2){var g=tieAgg(m1,m2);if(!g)return '';if(g.ga>g.gb)return m1.a;if(g.gb>g.ga)return m1.b;if(m2.nt){var ia=m2.nt.indexOf(m1.a),ib=m2.nt.indexOf(m1.b);if(ia>=0&&ib<0)return m1.a;if(ib>=0&&ia<0)return m1.b}return ''}
+function roundWin(R,t){var m1=R.l1[t];if(!m1)return '';return R.l2.length?tieWin(m1,R.l2[t]):kw(m1)}
 function koGroups(){var O=[],M={};A.D.ko.forEach(function(m){if(!M[m.k]){M[m.k]=[];O.push(m.k)}M[m.k].push(m)});return O.map(function(k){return M[k]})}
 function kw(m){if(!m.a||!m.b)return '';if(m.x!==''&&m.y!==''&&!isNaN(m.x)&&!isNaN(m.y)){if(+m.x>+m.y)return m.a;if(+m.y>+m.x)return m.b}
  if(m.nt){var ia=m.nt.indexOf(m.a),ib=m.nt.indexOf(m.b);if(ia>=0&&ib<0)return m.a;if(ib>=0&&ia<0)return m.b}return ''}
-function koRebuild(){var R=koGroups(),i,r;for(r=1;r<R.length;r++)for(i=0;i<R[r].length;i++){var m=R[r][i],pa=R[r-1][2*i]?kw(R[r-1][2*i]):'',pb=R[r-1][2*i+1]?kw(R[r-1][2*i+1]):'';
- if(m.a!==pa||m.b!==pb){m.a=pa;m.b=pb;m.x='';m.y='';m.nt=''}}
- A.D.ko=[].concat.apply([],R)}
+function koRebuild(){var R=koRounds(),i,r;
+ for(r=0;r<R.length;r++)R[r].l2.forEach(function(m2,t){var g=tieAgg(R[r].l1[t],m2);if(!g||!g.tie)m2.nt=''});
+ for(r=1;r<R.length;r++)for(i=0;i<R[r].l1.length;i++){var m=R[r].l1[i],m2=R[r].l2[i],pa=roundWin(R[r-1],2*i),pb=roundWin(R[r-1],2*i+1);
+ if(m.a!==pa||m.b!==pb){m.a=pa;m.b=pb;m.x='';m.y='';m.nt=''}
+ if(m2&&(m2.a!==pb||m2.b!==pa)){m2.a=pb;m2.b=pa;m2.x='';m2.y='';m2.nt=''}}
+ A.D.ko=[].concat.apply([],R.map(function(x){return x.l1.concat(x.l2)}))}
 /* qualifiers */
 function stand(ms){var T={},rows=[];function g(n){if(!T[n]){T[n]={n:n,pts:0,gf:0,ga:0,p:0,i:rows.length};rows.push(T[n])}return T[n]}
  ms.forEach(function(m){var a=g(m.a),b=g(m.b);if(m.x===''||m.y===''||isNaN(m.x)||isNaN(m.y))return;var x=+m.x,y=+m.y;a.p++;b.p++;a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;if(x>y)a.pts+=3;else if(y>x)b.pts+=3;else{a.pts++;b.pts++}});
@@ -711,12 +722,14 @@ document.addEventListener('click',function(e){var z=document.getElementById('zoo
 /* UI */
 function addForm(tab){var ks=[];A.D[tab].forEach(function(m){if(ks.indexOf(m.k)<0)ks.push(m.k)});if(!ks.length)return '';
  return '<details class="fx"><summary>إضافة مباراة</summary><label>الدوري/المجموعة</label><select id="am-k-'+tab+'">'+ks.map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'</select><div class="row"><div><label>الجولة</label><input class="t" id="am-n-'+tab+'" type="number" inputmode="numeric" min="1" value="1"></div></div><label>اللاعب الأول</label><input class="t" id="am-a-'+tab+'"><label>اللاعب التاني</label><input class="t" id="am-b-'+tab+'"><button class="btn" data-addm="'+tab+'">أضف المباراة</button></details>'}
+function koL1(m2){var b=koBase(m2.k),r=A.D.ko.filter(function(x){return koBase(x.k)===b&&!isL2(x)});var idx=A.D.ko.filter(function(x){return koBase(x.k)===b&&isL2(x)}).indexOf(m2);return r[idx]||null}
 function resList(tab){var rs=A.D[tab],h='',cur=null;if(!rs.length)return '<p class="sm">مفيش مباريات متسجلة هنا لسه.</p>';
  rs.forEach(function(m,i){if(tab==='ko'&&!m.a&&!m.b&&!m.x&&!m.y){}
   if(m.k!==cur){if(cur!==null)h+='</div>';cur=m.k;h+='<div class="grp"><h3>'+esc(m.k)+'</h3>'}
   h+='<div class="m"><span class="n">'+esc(m.a||'؟')+'</span><input data-t="'+tab+'" data-i="'+i+'" data-f="x" type="number" inputmode="numeric" min="0" value="'+esc(m.x)+'"><input data-t="'+tab+'" data-i="'+i+'" data-f="y" type="number" inputmode="numeric" min="0" value="'+esc(m.y)+'"><span class="n">'+esc(m.b||'؟')+'</span></div>';
   h+='<div class="act"><input type="date" data-t="'+tab+'" data-i="'+i+'" data-f="dt" value="'+esc(m.dt||'')+'"><button class="btn" data-clr="'+tab+':'+i+'">مسح النتيجة</button>'+(tab==='ko'?'':'<button class="btn dn" data-del="'+tab+':'+i+'">حذف المباراة</button>')+'</div>';
-  if(tab==='ko'&&m.a&&m.b&&m.x!==''&&m.x===m.y)h+='<select class="kp" data-t="ko" data-i="'+i+'"><option value="">تعادل: مين كسب بالترجيح؟</option><option value="a"'+(kw(m)===m.a?' selected':'')+'>'+esc(m.a)+'</option><option value="b"'+(kw(m)===m.b?' selected':'')+'>'+esc(m.b)+'</option></select>'});
+  if(tab==='ko'&&isL2(m)){var l1=koL1(m),ag=tieAgg(l1,m);if(ag){h+='<div class="sm">المجموع: '+esc(l1.a)+' '+ag.ga+' - '+ag.gb+' '+esc(l1.b)+'</div>';if(ag.tie)h+='<select class="kp" data-t="ko" data-i="'+i+'"><option value="">المجموع متعادل: مين كسب (إضافي/ركلات)؟</option><option value="a"'+(kw(m)===m.a?' selected':'')+'>'+esc(m.a)+'</option><option value="b"'+(kw(m)===m.b?' selected':'')+'>'+esc(m.b)+'</option></select>'}}
+ else if(tab==='ko'&&m.a&&m.b&&m.x!==''&&m.x===m.y)h+='<select class="kp" data-t="ko" data-i="'+i+'"><option value="">تعادل: مين كسب بالترجيح؟</option><option value="a"'+(kw(m)===m.a?' selected':'')+'>'+esc(m.a)+'</option><option value="b"'+(kw(m)===m.b?' selected':'')+'>'+esc(m.b)+'</option></select>'});
  return h+'</div><button class="btn pri" data-sv="'+tab+'">حفظ النتايج</button>'+(tab==='ko'?'':addForm(tab))}
 function phNames(){var S={},L=[];TABS().forEach(function(k){A.D[k].forEach(function(m){[m.a,m.b].forEach(function(n){if(n&&!S[E.pkey(n)]){S[E.pkey(n)]=1;L.push({k:E.pkey(n),n:n,o:0})}})})});
  Object.keys(A.PH||{}).forEach(function(p){var e=A.PH[p];if(e&&e.n&&!S[E.pkey(e.n)]){S[E.pkey(e.n)]=1;L.push({k:E.pkey(e.n),n:e.n,o:1})}});return L}
@@ -767,11 +780,11 @@ function wzHtml(){var W=A.W,N=accNames().length,h='',st=W.st,back=st>0&&st<9?'<b
   (mn<k+(m>0?1:0)?'<p class="wzw">أصغر دوري فيه '+mn+' لاعيبة، ومطلوب منه '+(k+(m>0?1:0))+' على الأقل. قلل عدد الدوريات.</p>':'')+(k+(m>0?1:0)>8?'<p class="wzw">مع '+L+' دوريات هيحصل لاعيبة من نفس الدوري في نفس المجموعة (8 مجموعات). ده مش هيتفادى.</p>':'')}
  else if(st===2)h='<h4>نظام مباريات الدوري</h4>'+wzOpts('lg',LEGS,W.lg);
  else if(st===3)h='<h4>نظام مباريات المجموعات (8 مجموعات)</h4>'+wzOpts('gg',LEGS,W.gg);
- else if(st===4)h='<h4>نظام مباريات خروج المغلوب</h4>'+wzOpts('kg',LEGS,W.kg);
+ else if(st===4)h='<h4>نظام مباريات خروج المغلوب</h4><p class="sm">لو اخترت ذهاب وإياب: كل الأدوار ذهاب وإياب ما عدا النهائي مباراة واحدة. لو المجموع متعادل المنظم بيسجل الفايز بعد الإضافي والترجيح.</p>'+wzOpts('kg',LEGS,W.kg);
  else if(st===5)h='<h4>سوبر الأبطال</h4><p class="sm">دوري بين أوائل الدوريات، بيبدأ لما الدوري يخلص ويتلعب جنب دوري الأبطال.</p>'+wzOpts('sp',[[0,'من غير سوبر'],[1,'الأوائل بس'],[2,'أول اتنين من كل دوري']],W.sp);
  else if(st===6)h='<h4>نظام مباريات السوبر</h4>'+wzOpts('sg',LEGS,W.sg);
  else if(st===7){var sz2=sizes(N,W.L),lm=0;sz2.forEach(function(n){lm+=cnt(n,W.lg)});var sn=W.sp?W.L*W.sp:0;
-  h='<h4>ملخص</h4><div class="sm">اللاعيبة: '+N+'<br>الدوريات: '+W.L+' ('+sz2.join('، ')+') ، '+(W.lg===2?'ذهاب وإياب':'مباراة واحدة')+'، '+lm+' مباراة<br>المجموعات: 8 × 4، '+(W.gg===2?'ذهاب وإياب':'مباراة واحدة')+', '+(8*cnt(4,W.gg))+' مباراة<br>خروج المغلوب: أول 16، '+(W.kg===2?'ذهاب وإياب':'مباراة واحدة')+'<br>السوبر: '+(W.sp?(W.sp===1?'الأوائل بس':'أول اتنين من كل دوري')+' ('+sn+' لاعب)، '+(W.sg===2?'ذهاب وإياب':'مباراة واحدة'):'من غير سوبر')+'</div><p class="sm">الدوري بيتعمل بالقرعة دلوقتي. باقي المراحل بتظهر لك واحدة واحدة في صفحة "البطولة" لما اللي قبلها يخلص. (ذهاب وإياب في خروج المغلوب لسه مش متطبق.)</p><button class="btn pri" data-w="draw">اعمل قرعة</button>'}
+  h='<h4>ملخص</h4><div class="sm">اللاعيبة: '+N+'<br>الدوريات: '+W.L+' ('+sz2.join('، ')+') ، '+(W.lg===2?'ذهاب وإياب':'مباراة واحدة')+'، '+lm+' مباراة<br>المجموعات: 8 × 4، '+(W.gg===2?'ذهاب وإياب':'مباراة واحدة')+', '+(8*cnt(4,W.gg))+' مباراة<br>خروج المغلوب: أول 16، '+(W.kg===2?'ذهاب وإياب':'مباراة واحدة')+'<br>السوبر: '+(W.sp?(W.sp===1?'الأوائل بس':'أول اتنين من كل دوري')+' ('+sn+' لاعب)، '+(W.sg===2?'ذهاب وإياب':'مباراة واحدة'):'من غير سوبر')+'</div><p class="sm">الدوري بيتعمل بالقرعة دلوقتي. باقي المراحل بتظهر لك واحدة واحدة في صفحة "البطولة" لما اللي قبلها يخلص. (ذهاب وإياب في خروج المغلوب: النهائي دايماً مباراة واحدة.)</p><button class="btn pri" data-w="draw">اعمل قرعة</button>'}
  else if(st===8&&A.WP){h='<h4>القرعة (معاينة)</h4>'+A.WP.G.map(function(g,i){return '<div class="grp"><h3>'+esc(lgName(i))+' ('+g.length+')</h3><div class="sm">'+g.map(esc).join('، ')+'</div></div>'}).join('')+'<div class="sm">'+A.WP.rows.length+' مباراة.</div><button class="btn" data-w="draw">اعمل قرعة تاني</button> <button class="btn pri" data-w="save">احفظ البطولة</button>'}
  return pr+h+(st>0?'<div class="wzs">'+back+'</div>':'')}
 function wzPaint(){var e=$('wz');if(e)e.innerHTML=wzHtml()}
@@ -810,7 +823,7 @@ function gDetail(id,S){var wz=A.CFG.wz||{},h='<div id="gdet">';
  if(id==='lg')h+=byKey(A.D.lg).map(function(ms){return '<details class="fx"><summary>جدول '+esc(ms[0].k)+'</summary>'+gTable(ms)+'</details>'}).join('');
  if(id==='gr')h+=bigAdmin();
  if(id==='sup'&&A.D.sup&&A.D.sup.length)h+=gTable(A.D.sup.filter(gOk));
- if(id==='ko'&&wz.kg===2)h+='<p class="sm">اخترت ذهاب وإياب لخروج المغلوب، بس ده لسه مش متطبق. دلوقتي كل دور بمباراة واحدة.</p>';
+ if(id==='ko'&&wz.kg===2)h+='<p class="sm">ذهاب وإياب في كل الأدوار ما عدا النهائي (مباراة واحدة). لو المجموع متعادل بتختار الفايز بعد الإضافي والترجيح من القايمة اللي بتظهر تحت لعبة الإياب. مفيش قاعدة أهداف خارج الأرض.</p>';
  h+='<h4>النتايج</h4>'+resList(id);
  if(id==='sup'&&isOwner())h+='<div class="act"><button class="btn dn" data-a="su0">احذف السوبر</button></div>';
  return h+'</div>'}
@@ -947,8 +960,12 @@ function act(a){
   var dr=potDraw(mt,GN),ab='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rw=[];dr.G.forEach(function(g,i){fixtures(g.map(function(x){return x.n}),lgl).forEach(function(R,ri){R.forEach(function(m){rw.push(mk('المجموعة '+(ab[i]||i+1),ri+1,m[0],m[1]))})})});
   A.D.gr=rw;A.gs='gr';saveAll().then(function(){panel()});return}
  if(a==='g_ko'){var br=bigRows(A.D.gr.filter(gOk)).slice(0,16);if(br.length<16){alert('محتاج 16 لاعب على الأقل في المجموعات.');return}
-  if(!confirm('هتبدأ خروج المغلوب بأول 16 من الجدول الكبير'+(A.D.ko.length?' (ده هيمسح الحالي)':'')+'. تكمل؟'))return;
-  var ord=SEED.map(function(i){return br[i-1].n}),rk=[],mm=8,ii;for(ii=0;ii<mm;ii++)rk.push(mk(rn(mm),ii+1,ord[2*ii],ord[2*ii+1]));for(var ss=mm/2;ss>=1;ss/=2)for(ii=0;ii<ss;ii++)rk.push(mk(rn(ss),ii+1,'',''));
+  if(!confirm('هتبدأ خروج المغلوب بأول 16 من الجدول الكبير'+(A.CFG.wz&&A.CFG.wz.kg===2?' (ذهاب وإياب، والنهائي مباراة واحدة)':'')+(A.D.ko.length?' (ده هيمسح الحالي)':'')+'. تكمل؟'))return;
+  var ord=SEED.map(function(i){return br[i-1].n}),rk=[],mm=8,ii,two=A.CFG.wz&&A.CFG.wz.kg===2;
+  if(!two){for(ii=0;ii<mm;ii++)rk.push(mk(rn(mm),ii+1,ord[2*ii],ord[2*ii+1]));for(var ss=mm/2;ss>=1;ss/=2)for(ii=0;ii<ss;ii++)rk.push(mk(rn(ss),ii+1,'',''))}
+  else{for(var sz=mm;sz>=1;sz/=2){if(sz===1){rk.push(mk(rn(1),1,'',''));break}
+   for(ii=0;ii<sz;ii++)rk.push(mk(rn(sz)+' - الذهاب',ii+1,sz===mm?ord[2*ii]:'',sz===mm?ord[2*ii+1]:''));
+   for(ii=0;ii<sz;ii++)rk.push(mk(rn(sz)+' - الإياب',ii+1,sz===mm?ord[2*ii+1]:'',sz===mm?ord[2*ii]:''))}}
   A.D.ko=rk;A.gs='ko';saveAll().then(function(){panel()});return}
  if(a==='g_sup'){var wzx=A.CFG.wz||{},nm2=superNames(wzx.sp===2?2:1);if(nm2.length<2){alert('مفيش لاعبين كفاية للسوبر.');return}
   if(!confirm('هتعمل السوبر ('+nm2.length+' لاعب'+(doneRows(A.D.lg.filter(gOk))?'':'، والدوري لسه ما خلصش فالتأهل على الجداول الحالية')+'). تكمل؟'))return;
@@ -1008,7 +1025,7 @@ document.addEventListener('input',function(e){var t=e.target;if(t.getAttribute&&
 document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#ad'))return;
  if(t.getAttribute('data-cd')!==null&&t.tagName==='SELECT'){var y=window.scrollY;cdRead();$('adp').innerHTML=cardPane();cardRender();window.scrollTo(0,y);return}
  var tb=t.getAttribute('data-t'),i=t.getAttribute('data-i');
- if(tb&&i!==null){var m=A.D[tb][+i];if(t.classList.contains('kp')){var w=t.value==='a'?m.a:t.value==='b'?m.b:'';m.nt=w?'ركلات ترجيح: فاز '+w:''}else if(t.getAttribute('data-f')==='dt'){m.dt=t.value}else{m[t.getAttribute('data-f')]=t.value===''?'':String(Math.max(0,parseInt(t.value,10)||0));if(m.x!==m.y)m.nt=''}
+ if(tb&&i!==null){var m=A.D[tb][+i];if(t.classList.contains('kp')){var w=t.value==='a'?m.a:t.value==='b'?m.b:'';m.nt=w?'ركلات ترجيح: فاز '+w:''}else if(t.getAttribute('data-f')==='dt'){m.dt=t.value}else{m[t.getAttribute('data-f')]=t.value===''?'':String(Math.max(0,parseInt(t.value,10)||0));if(m.x!==m.y&&!isL2(m))m.nt=''}
   if(tb==='ko'){koRebuild();var p=$('adp');var y=window.scrollY;p.innerHTML=pane('a3');window.scrollTo(0,y)}return}
  if(t.id==='alc'){$('alns').innerHTML=names(num(t.value,5,1,12))}});
 })();
@@ -1035,7 +1052,7 @@ if(on&&!was){show('admin')}if(!on&&was){}}
 try{new MutationObserver(orgCheck).observe($('adBox'),{childList:true,subtree:true,attributes:true,characterData:true})}catch(e){}
 show(location.hash.slice(1)||'home');
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=37;
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=38;
 (function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var busy=0;
 function chk(){if(busy)return;busy=1;try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var EFC_BUILD=(\d+);/.exec(t||'');busy=0;if(!m)return;var n=+m[1];if(n<=EFC_BUILD)return;
  var k='efc_rl',done=0;try{done=+sessionStorage.getItem(k)||0}catch(e){}if(done>=n)return;

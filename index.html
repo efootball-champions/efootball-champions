@@ -107,7 +107,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}html{scroll-behavio
 .ldg #upd::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--acc,#f2c230);border-top-color:transparent;border-radius:50%;margin-inline-end:6px;vertical-align:-2px;animation:spn .8s linear infinite}
 @media (prefers-reduced-motion:reduce){#ldb i{animation:none;left:0;width:100%;opacity:.7}.ldg #upd::before{animation:none}}
 #tst{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:130;max-width:92vw;min-width:200px;padding:11px 16px;border-radius:12px;font-size:15px;line-height:1.5;color:#fff;background:#12307f;border:1px solid #2a45b5;box-shadow:0 6px 20px #0008;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}#tst.on{opacity:1}#tst.ok{background:#1b5e20;border-color:#43a047}#tst.er{background:#b71c1c;border-color:#ef5350}#tst.pg::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;margin-inline-end:8px;vertical-align:-2px;animation:spn .8s linear infinite}.btn[disabled]{opacity:.65}
-</style></head><body><div id="ldb" aria-hidden="true"><i></i></div><script>(function(){var n=0,boot=true,b=document.getElementById('ldb'),of=window.fetch;
+.qr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd,#2a45b5)}.qr b{min-width:22px;color:var(--acc)}.qn{flex:1;min-width:0}.qs2{font-size:12px;opacity:.8;text-align:end}.qr.qo{opacity:.55}.qx{font-style:normal;font-size:11px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:1px 6px}.wzs{margin:8px 0}.wzs .btn{margin:3px 2px}.wzp{font-size:12px;opacity:.8}.wzw{color:#ffb74d;font-size:13px;margin:6px 0}</style></head><body><div id="ldb" aria-hidden="true"><i></i></div><script>(function(){var n=0,boot=true,b=document.getElementById('ldb'),of=window.fetch;
 function upd(){var on=n>0||boot;b.className=on?'on':'';document.body.classList.toggle('ldg',on)}
 if(of)window.fetch=function(){var r=of.apply(this,arguments);n++;upd();var d=function(){n--;boot=false;setTimeout(upd,150)};r.then(d,d);return r};
 window.__ldFlash=function(ms){n++;upd();setTimeout(function(){n--;upd()},ms||350)};
@@ -126,9 +126,9 @@ setTimeout(function(){boot=false;upd()},8000);upd()})();</script>
 <label for="ps" class="sm" style="display:block">دوّر على لاعب بالاسم</label><input id="ps" class="tin" type="search" autocomplete="off" placeholder="اكتب الاسم..."><div id="pr"></div>
 </section></div>
 <div class="view" id="v-results" hidden><section id="tools"><h2>النتايج</h2>
-<div class="tl" id="tl"><div class="tabs" id="tltabs"><button class="tab on" data-t="lg">الدوري</button><button class="tab" data-t="gr">المجموعات</button><button class="tab" data-t="ko">خروج المغلوب</button></div>
+<div class="tl" id="tl"><div class="tabs" id="tltabs"><button class="tab on" data-t="lg">الدوري</button><button class="tab" data-t="gr">المجموعات</button><button class="tab" data-t="ko">خروج المغلوب</button><button class="tab" data-t="qu">المتأهلين</button></div>
 <div class="row"><div class="sm" id="upd">جاري التحميل...</div><div style="flex:none"><button class="btn" id="rfr" style="margin:0">تحديث</button></div></div>
-<div id="tp-lg"></div><div id="tp-gr" hidden></div><div id="tp-ko" hidden></div>
+<div id="tp-lg"></div><div id="tp-gr" hidden></div><div id="tp-ko" hidden></div><div id="tp-qu" hidden></div>
 </div></section></div>
 <div class="view" id="v-rules" hidden><section id="rules"><h2>قواعد اللعب</h2>
 <div class="stabs" id="rsub"><button type="button" class="stab on" data-rs="q">أسئلة سريعة</button><button type="button" class="stab" data-rs="f">القوانين الكاملة</button></div>
@@ -322,11 +322,14 @@ function formOf(n,ms){var L=ms.filter(function(m){return ok(m)&&(m.a===n||m.b===
  L.sort(function(a,b){return (parseInt(a.m.n,10)||0)-(parseInt(b.m.n,10)||0)||a.i-b.i});
  return L.slice(-5).map(function(o){var m=o.m,me=m.a===n,f=+(me?m.x:m.y),a=+(me?m.y:m.x);return f>a?'w':f<a?'l':'d'})}
 function fcirc(F){if(!F.length)return '';return '<div class="fm" dir="ltr">'+F.map(function(c){return '<i class="fc f'+c+'">'+(c==='w'?'ف':c==='d'?'ت':'خ')+'</i>'}).join('')+'</div>'}
+function pmv(r){return r.p?[r.pts/r.p,(r.gf-r.ga)/r.p,r.gf/r.p]:[0,0,0]}
+function eqX(a,b){var x=pmv(a),y=pmv(b);return Math.abs(x[0]-y[0])<1e-9&&Math.abs(x[1]-y[1])<1e-9&&Math.abs(x[2]-y[2])<1e-9}
+function cmpX(a,b){var x=pmv(a),y=pmv(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]||a.lg-b.lg||a.i-b.i}
 function qinfo(G){var L=G.length,tot=0,info={};if(!L)return null;G.forEach(function(g){g.m.forEach(function(m){if(ok(m))tot++})});if(!tot)return null;
  var N=Math.floor(32/L),M=32-N*L;if(N<1)return null;var cand=[];
  G.forEach(function(g,li){var st=stand(g.m);info[g.k]={};st.forEach(function(r,p){if(p<N)info[g.k][r.n]='q';else if(p===N&&M>0){r.lg=li;r.gk=g.k;cand.push(r)}})});
- cand.sort(function(a,b){return b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||a.lg-b.lg||a.i-b.i});cand.slice(0,M).forEach(function(r){info[r.gk][r.n]='q2'});
- var tie={};if(M>0&&cand.length>M){var c1=cand[M-1],c2=cand[M];if(c1.pts===c2.pts&&(c1.gf-c1.ga)===(c2.gf-c2.ga))cand.forEach(function(r){if(r.pts===c1.pts&&(r.gf-r.ga)===(c1.gf-c1.ga)){tie[r.gk]=tie[r.gk]||{};tie[r.gk][r.n]=1}})}
+ cand.sort(cmpX);cand.slice(0,M).forEach(function(r){info[r.gk][r.n]='q2'});
+ var tie={};if(M>0&&cand.length>M){var c1=cand[M-1],c2=cand[M];if(eqX(c1,c2))cand.forEach(function(r){if(eqX(r,c1)){tie[r.gk]=tie[r.gk]||{};tie[r.gk][r.n]=1}})}
  return{N:N,M:M,info:info,tie:tie}}
 function tbl(rows,q,qi,ms,gk){var h='<div class="wrap"><table class="st"><tr><th>#</th><th>اللاعب</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>فرق</th><th>نقاط</th></tr>',any=false,any2=false;
  rows.forEach(function(r,i){var c=q&&i<q?'q':'';if(qi){var t=qi.info[gk]&&qi.info[gk][r.n];if(t==='q'){c='q';any=true}else if(t==='q2'){c='q q2';any2=true}}
@@ -341,6 +344,21 @@ function fx(ms){var O=[],M={};ms.forEach(function(m){var k=m.n||'-';if(!M[k]){M[
  return O.map(function(k){return (k==='-'?'':'<h5>الجولة '+esc(k)+'</h5>')+M[k].map(function(m){return mrow(m,0,0)}).join('')}).join('')}
 function lg(R,q,useQ){var G=groupBy(R);if(!G.length)return '<p class="sm">لسه مفيش بيانات هنا، هتظهر أول ما تتسجل.</p>';var QI=useQ?qinfo(G):null;
  return G.map(function(g){return '<div class="lgc"><h3>'+esc(g.k)+'</h3>'+tbl(stand(g.m),q,QI,g.m,g.k)+'<details class="fx"><summary>المباريات والنتايج</summary>'+fx(g.m)+'</details></div>'}).join('')}
+function qu(R){var G=groupBy(R),L=G.length;if(!L)return '<p class="sm">لسه مفيش دوريات. القايمة هتظهر أول ما الدوريات تتسجل.</p>';
+ var N=Math.floor(32/L),M=32-N*L;if(N<1)return '<p class="sm">عدد الدوريات أكبر من 32.</p>';
+ var tot=0,all=0,cand=[],h='';G.forEach(function(g){g.m.forEach(function(m){all++;if(ok(m))tot++})});
+ if(!tot)return '<p class="sm">لسه مفيش نتايج متسجلة. القايمة هتظهر بعد أول النتايج.</p>';
+ h+='<div class="lgc"><h3>المتأهلين حتى الآن</h3><p class="sm">بيتحسب من الجداول دلوقتي وبيتغير مع كل نتيجة. اتلعب '+tot+' من '+all+' مباراة. المتأهلين 32: أول '+N+' من كل دوري'+(M>0?' + أحسن '+M+' من المركز '+(N+1)+' في كل الدوريات':'')+'.</p></div>';
+ G.forEach(function(g,li){var st=stand(g.m),b='<div class="lgc"><h3>'+esc(g.k)+'</h3>';
+  st.slice(0,N).forEach(function(r,i){b+='<div class="qr"><b>'+(i+1)+'</b><span class="qn">'+esc(r.n)+'</span><span class="qs2">'+r.pts+' نقطة، '+r.p+' مباراة</span></div>'});
+  if(st.length<N)b+='<p class="sm">الدوري ده فيه '+st.length+' لاعيبة بس، أقل من '+N+'.</p>';
+  st.forEach(function(r,p){if(p===N){r.lg=li;r.gk=g.k;cand.push(r)}});h+=b+'</div>'});
+ if(M>0){cand.sort(cmpX);var b2='<div class="lgc"><h3>أحسن '+M+' من المركز '+(N+1)+'</h3><p class="sm">الترتيب بمتوسط النقط في المباراة، بعدين متوسط فرق الأهداف، بعدين متوسط الأهداف.</p>';
+  cand.forEach(function(r,i){var inn=i<M;b2+='<div class="qr'+(inn?'':' qo')+'"><b>'+(i+1)+'</b><span class="qn">'+esc(r.n)+' <small>('+esc(r.gk)+')</small></span><span class="qs2">'+(r.p?(r.pts/r.p).toFixed(2):'0.00')+' نقطة/مباراة، فرق '+(r.gf-r.ga)+'</span><i class="qx">'+(inn?'داخل':'برا')+'</i></div>'});
+  if(cand.length>M&&eqX(cand[M-1],cand[M]))b2+='<p class="sm">فيه تعادل على آخر مكان. هيتحدد بالنتايج الجاية.</p>';
+  if(cand.length<M)b2+='<p class="sm">لسه مفيش لاعيبة كفاية في المركز '+(N+1)+'.</p>';
+  h+=b2+'</div>'}
+ return h}
 function winner(m){if(!m.a||!m.b)return 0;if(ok(m)){var x=+m.x,y=+m.y;if(x>y)return 1;if(y>x)return 2}
  if(m.nt){var ia=m.nt.indexOf(m.a),ib=m.nt.indexOf(m.b);if(ia>=0&&ib<0)return 1;if(ib>=0&&ia<0)return 2}return 0}
 function ko(R){var O=[],M={};R.forEach(function(m){var k=m.k||'-';if(!M[k]){M[k]=[];O.push(k)}M[k].push(m)});
@@ -448,10 +466,10 @@ function psRender(){var el=$('ps'),o=$('pr');if(!el||!o)return;var v=norm(el.val
 document.addEventListener('input',function(e){if(e.target.id==='ps')psRender()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pb');if(b){PSEL=b.getAttribute('data-p');psRender()}});
 function load(){var u=$('upd');u.textContent='جاري التحديث...';
- var ks=['lg','gr','ko'];
+ var ks=['lg','gr','ko','qu'];
  var rg0=myReg(),ss0=meRaw();Promise.all([readAll(),rg0&&rg0.p?fetchOne(rg0.p):Promise.resolve(null),ss0?ctGet(ss0.p,ss0.c).then(function(j){ctApply(j);return 1},function(){return 1}):Promise.resolve(ctApply(null))]).then(function(z){var o=z[0];
   ALL={lg:objRows(o.lg),gr:objRows(o.gr),ko:objRows(o.ko)};psRender();todayRender();applyMode(o.cfg);meRender();
-  var fn={lg:function(R){return lg(R,0,1)},gr:function(R){return lg(R,ADV)},ko:ko};
+  var fn={lg:function(R){return lg(R,0,1)},gr:function(R){return lg(R,ADV)},ko:ko,qu:function(){return qu(objRows(o.lg))}};
   var op={};ks.forEach(function(k){var L=document.querySelectorAll('#tp-'+k+' details.fx');op[k]=[];for(var i=0;i<L.length;i++)if(L[i].open)op[k].push(i)});
   ks.forEach(function(k){$('tp-'+k).innerHTML=fn[k](objRows(o[k]));var L=document.querySelectorAll('#tp-'+k+' details.fx');op[k].forEach(function(i){if(L[i])L[i].open=true})});
   var d=new Date();u.textContent='آخر تحديث: '+d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+(FBOK?'':' (بيانات الجهاز ده بس)')}).catch(function(){
@@ -459,7 +477,7 @@ function load(){var u=$('upd');u.textContent='جاري التحديث...';
 
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#tl'))return;
  if(t.id==='rfr'){load();return}var tb=t.getAttribute('data-t');
- if(tb&&t.classList.contains('tab')){['lg','gr','ko'].forEach(function(x){$('tp-'+x).hidden=x!==tb});var b=document.querySelectorAll('#tltabs .tab');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-t')===tb)}});
+ if(tb&&t.classList.contains('tab')){['lg','gr','ko','qu'].forEach(function(x){$('tp-'+x).hidden=x!==tb});var b=document.querySelectorAll('#tltabs .tab');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-t')===tb)}});
 
 /* ===== نتايج اللاعبين: اللاعب بيدخل باسمه ورقمه وبيبعت نتيجته وصورتها للمنظم (مش بتتحسب غير بعد موافقته) ===== */
 var MS={open:'',msg:''};
@@ -587,7 +605,10 @@ function rank(rows,ms){rows.sort(function(a,b){return b.pts-a.pts||(b.gf-b.ga)-(
   rkResolve(rows.slice(k,j+1),ms,out);k=j+1}
  return out}
 function byKey(rs){var O=[],M={};rs.forEach(function(m){if(!m.a||!m.b)return;if(!M[m.k]){M[m.k]=[];O.push(m.k)}M[m.k].push(m)});return O.map(function(k){return M[k]})}
-function qualify(Q,N){var all=[],pick=[],rest=[];byKey(A.D.lg).forEach(function(ms,li){stand(ms).forEach(function(r,j){r.lg=li;r.pos=j;all.push(r)})});
+function pmv(r){return r.p?[r.pts/r.p,(r.gf-r.ga)/r.p,r.gf/r.p]:[0,0,0]}
+function cmpX(a,b){var x=pmv(a),y=pmv(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]||a.lg-b.lg||a.i-b.i}
+function qualify(Q,N0){var G=byKey(A.D.lg),L=G.length,N=L?Math.floor(Q/L):0,M=Q-N*L,pk=[],cd=[];G.forEach(function(ms,li){stand(ms).forEach(function(r,j){r.lg=li;if(j<N)pk.push(r);else if(j===N)cd.push(r)})});cd.sort(cmpX);return pk.concat(cd.slice(0,M)).map(function(r){return r.n})}
+function qualOld(Q,N){var all=[],pick=[],rest=[];byKey(A.D.lg).forEach(function(ms,li){stand(ms).forEach(function(r,j){r.lg=li;r.pos=j;all.push(r)})});
  all.forEach(function(r){(r.pos<N?pick:rest).push(r)});rest=rest.filter(function(r){return r.pos===N}).sort(function(a,b){return b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||a.lg-b.lg});
  return pick.concat(rest.slice(0,Math.max(0,Q-pick.length))).map(function(r){return r.n})}
 function grQual(){var T=byKey(A.D.gr).map(stand),g=T.length,out=[],i;if(g%2===0&&g>0){var X=[],Y=[];for(i=0;i<g;i+=2){X.push(T[i][0].n,T[i+1][1].n);Y.push(T[i+1][0].n,T[i][1].n)}out=X.concat(Y)}
@@ -690,9 +711,44 @@ function approve(p){var inp=document.querySelector('[data-pdn="'+p+'"]'),n=inp?i
  if(A.PH[p]){say('الرقم ده متسجل قبل كده لـ '+A.PH[p].n,1);return}var ex=E.byName(A.PH)[E.pkey(n)];if(ex){say('اللاعب ده عنده رقم متسجل. عدّله من "أرقام اللاعبين" تحت.',1);return}
  var pc=A.PD[p]&&A.PD[p].c,cd=okc(pc)?pc:genCode();runOps([['players',p,{n:n,p:p}],['codes',p,cd],['pending',p,null]],'اتقبل الطلب واتعمل كود للاعب.')}
 function names(n){var h='';for(var i=0;i<n;i++)h+='<label>اسم الدوري '+(i+1)+'</label><input class="t" data-ln="'+i+'" value="'+esc(DLN[i]||('الدوري '+(i+1)))+'">';return h}
+
+/* ===== معالج بدء البطولة (نظام عمر) ===== */
+var WD={st:0,L:5,lg:1,gg:1,kg:1,sp:0,sg:1};A.W=JSON.parse(JSON.stringify(WD));A.WP=null;
+function accNames(){var s={},r=[];Object.keys(A.PH||{}).forEach(function(p){var n=String((A.PH[p]||{}).n||'').trim();if(n&&!s[n]){s[n]=1;r.push(n)}});return r}
+function lgName(i){return DLN[i]||('الدوري '+(i+1))}
+function sizes(N,L){var b=Math.floor(N/L),x=N-b*L,o=[],i;for(i=0;i<L;i++)o.push(b+(i<x?1:0));return o}
+function cnt(n,l){return n*(n-1)/2*l}
+function wzOpts(k,o,cur){return '<div class="wzs">'+o.map(function(x){return '<button class="btn'+(String(cur)===String(x[0])?' pri':'')+'" data-w="set" data-k="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+var LEGS=[[1,'مباراة واحدة'],[2,'ذهاب وإياب']];
+function wzHtml(){var W=A.W,N=accNames().length,h='',st=W.st,back=st>0&&st<9?'<button class="btn" data-w="back">رجوع</button>':'',pr=(st>=1&&st<=7)?'<div class="wzp">خطوة '+st+' من 7</div>':'';
+ if(st===0){h='<p>اللاعيبة المقبولين: <b>'+N+'</b></p><div class="grp"><h3>نظام عمر</h3><div class="sm">دوريات، بعدها 32 متأهل في 8 مجموعات، أول 16 في خروج المغلوب، وسوبر الأبطال بين أوائل الدوريات.</div></div>'+(N<4?'<p class="wzw">لازم يبقى فيه لاعيبة مقبولين الأول (من "التسجيل والأرقام").</p>':'<button class="btn pri" data-w="go">ابدأ</button>')}
+ else if(st===1){var L=W.L,k=Math.floor(32/L),m=32-k*L,sz=sizes(N,L),mn=Math.min.apply(null,sz);
+  h='<h4>عدد الدوريات</h4>'+wzOpts('L',[[3,'3'],[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8']],W.L)+'<div class="row"><div><label>رقم تاني</label><input class="t" id="wzl" type="number" inputmode="numeric" min="1" max="32" value="'+L+'"></div><div><button class="btn" data-w="Lc">تمام</button></div></div>'+
+  '<p class="sm">'+N+' لاعب على '+L+' دوريات: '+sz.join('، ')+' لاعب في الدوري.<br>المتأهلين 32: أول '+k+' من كل دوري'+(m>0?' + أحسن '+m+' من المركز '+(k+1):'')+'.</p>'+
+  (mn<k+(m>0?1:0)?'<p class="wzw">أصغر دوري فيه '+mn+' لاعيبة، ومطلوب منه '+(k+(m>0?1:0))+' على الأقل. قلل عدد الدوريات.</p>':'')+(k+(m>0?1:0)>8?'<p class="wzw">مع '+L+' دوريات هيحصل لاعيبة من نفس الدوري في نفس المجموعة (8 مجموعات). ده مش هيتفادى.</p>':'')}
+ else if(st===2)h='<h4>نظام مباريات الدوري</h4>'+wzOpts('lg',LEGS,W.lg);
+ else if(st===3)h='<h4>نظام مباريات المجموعات (8 مجموعات)</h4>'+wzOpts('gg',LEGS,W.gg);
+ else if(st===4)h='<h4>نظام مباريات خروج المغلوب</h4>'+wzOpts('kg',LEGS,W.kg);
+ else if(st===5)h='<h4>سوبر الأبطال</h4><p class="sm">دوري بين أوائل الدوريات، بيبدأ لما الدوري يخلص ويتلعب جنب دوري الأبطال.</p>'+wzOpts('sp',[[0,'من غير سوبر'],[1,'الأوائل بس'],[2,'أول اتنين من كل دوري']],W.sp);
+ else if(st===6)h='<h4>نظام مباريات السوبر</h4>'+wzOpts('sg',LEGS,W.sg);
+ else if(st===7){var sz2=sizes(N,W.L),lm=0;sz2.forEach(function(n){lm+=cnt(n,W.lg)});var sn=W.sp?W.L*W.sp:0;
+  h='<h4>ملخص</h4><div class="sm">اللاعيبة: '+N+'<br>الدوريات: '+W.L+' ('+sz2.join('، ')+') ، '+(W.lg===2?'ذهاب وإياب':'مباراة واحدة')+'، '+lm+' مباراة<br>المجموعات: 8 × 4، '+(W.gg===2?'ذهاب وإياب':'مباراة واحدة')+', '+(8*cnt(4,W.gg))+' مباراة<br>خروج المغلوب: أول 16، '+(W.kg===2?'ذهاب وإياب':'مباراة واحدة')+'<br>السوبر: '+(W.sp?(W.sp===1?'الأوائل بس':'أول اتنين من كل دوري')+' ('+sn+' لاعب)، '+(W.sg===2?'ذهاب وإياب':'مباراة واحدة'):'من غير سوبر')+'</div><p class="sm">الدوري بيتعمل بالقرعة دلوقتي. اختيارات المجموعات وخروج المغلوب والسوبر بتتسجل ومش بتتطبق غير لما المراحل دي تتضاف.</p><button class="btn pri" data-w="draw">اعمل قرعة</button>'}
+ else if(st===8&&A.WP){h='<h4>القرعة (معاينة)</h4>'+A.WP.G.map(function(g,i){return '<div class="grp"><h3>'+esc(lgName(i))+' ('+g.length+')</h3><div class="sm">'+g.map(esc).join('، ')+'</div></div>'}).join('')+'<div class="sm">'+A.WP.rows.length+' مباراة.</div><button class="btn" data-w="draw">اعمل قرعة تاني</button> <button class="btn pri" data-w="save">احفظ البطولة</button>'}
+ return pr+h+(st>0?'<div class="wzs">'+back+'</div>':'')}
+function wzPaint(){var e=$('wz');if(e)e.innerHTML=wzHtml()}
+function wzDo(t){var w=t.getAttribute('data-w'),W=A.W,N=accNames().length;
+ if(w==='go')W.st=1;
+ else if(w==='back'){if(W.st===8){A.WP=null;W.st=7}else if(W.st===7)W.st=W.sp?6:5;else W.st=Math.max(0,W.st-1)}
+ else if(w==='set'){var k=t.getAttribute('data-k'),v=+t.getAttribute('data-v');W[k]=v;W.st=k==='L'?2:k==='lg'?3:k==='gg'?4:k==='kg'?5:k==='sp'?(v?6:7):7}
+ else if(w==='Lc'){var L=num($('wzl').value,5,1,32);W.L=L;W.st=2}
+ else if(w==='draw'){if(N<W.L*2||N<4){alert('عدد اللاعيبة قليل على '+W.L+' دوريات. كل دوري محتاج لاعبين على الأقل.');return}
+  var G=deal(shuffle(accNames()),W.L),rows=[];G.forEach(function(g,i){fixtures(g,W.lg).forEach(function(R,ri){R.forEach(function(m){rows.push(mk(lgName(i),ri+1,m[0],m[1]))})})});A.WP={G:G,rows:rows};W.st=8}
+ else if(w==='save'){if(!A.WP)return;if(A.D.lg.length&&!confirm('ده هيمسح تاب الدوري الحالي بكل نتايجه. تكمل؟'))return;
+  A.D.lg=A.WP.rows;A.CFG.wz={v:1,f:'omar',L:W.L,lg:W.lg,gg:W.gg,kg:W.kg,sp:W.sp,sg:W.sg};A.WP=null;A.W=JSON.parse(JSON.stringify(WD));saveAll().then(function(){panel()});return}
+ wzPaint()}
 function pane(t){if((t==='a7'||t==='a9')&&!isOwner())t='a1';
  if(t==='a9')return adminsPane();
- if(t==='a1')return '<h4>قرعة الدوري</h4><label>أسماء اللاعبين (اسم في كل سطر)</label><textarea id="an"></textarea><div class="row"><div><label>عدد الدوريات</label><input class="t" id="alc" type="number" inputmode="numeric" value="5" min="1" max="12"></div><div><label>نظام المباريات</label>'+legsSel('alg')+'</div></div><div id="alns">'+names(5)+'</div><button class="btn" data-a="draw1">اعمل القرعة (معاينة)</button><div id="pv1"></div><button class="btn pri" data-a="wr1" hidden id="wr1">احفظ (يمسح تاب الدوري الحالي)</button><h4>نتايج الدوري</h4>'+resList('lg');
+ if(t==='a1')return '<h4>ابدأ بطولة جديدة</h4><div id="wz" class="privnote">'+wzHtml()+'</div><details class="fx"><summary>إدخال يدوي (الطريقة القديمة)</summary><h4>قرعة الدوري</h4><label>أسماء اللاعبين (اسم في كل سطر)</label><textarea id="an"></textarea><div class="row"><div><label>عدد الدوريات</label><input class="t" id="alc" type="number" inputmode="numeric" value="5" min="1" max="12"></div><div><label>نظام المباريات</label>'+legsSel('alg')+'</div></div><div id="alns">'+names(5)+'</div><button class="btn" data-a="draw1">اعمل القرعة (معاينة)</button><div id="pv1"></div><button class="btn pri" data-a="wr1" hidden id="wr1">احفظ (يمسح تاب الدوري الحالي)</button></details><h4>نتايج الدوري</h4>'+resList('lg');
  if(t==='a2')return '<h4>قرعة المجموعات</h4><div class="row"><div><label>عدد المتأهلين</label><input class="t" id="aq" type="number" inputmode="numeric" value="32"></div><div><label>الأوائل من كل دوري</label><input class="t" id="aqn" type="number" inputmode="numeric" value="6"></div></div><button class="btn" data-a="qual">هات المتأهلين من الدوري</button><label>أسماء المتأهلين (تقدر تعدلها)</label><textarea id="agn"></textarea><div class="row"><div><label>عدد المجموعات</label><input class="t" id="agc" type="number" inputmode="numeric" value="8" min="1" max="32"></div><div><label>نظام المباريات</label>'+legsSel('agl')+'</div></div><button class="btn" data-a="draw2">اعمل القرعة (معاينة)</button><div id="pv2"></div><button class="btn pri" data-a="wr2" hidden id="wr2">احفظ (يمسح تاب المجموعات الحالي)</button><h4>نتايج المجموعات</h4>'+resList('gr');
  if(t==='a3')return '<h4>خروج المغلوب</h4><button class="btn" data-a="kq">هات المتأهلين من المجموعات</button><label>الأسماء بالترتيب (كل اسمين ورا بعض بيتقابلوا)</label><textarea id="akl"></textarea><button class="btn pri" data-a="kb">ابني الأدوار واحفظها</button><h4>نتايج خروج المغلوب</h4>'+resList('ko');
  if(t==='a5')return agBox()+phPane();
@@ -774,13 +830,13 @@ function panel(){var T=[['a1','الدوري'],['a2','المجموعات'],['a3',
 function login(){$('adBox').hidden=false;var first=!E.fb&&!localStorage.getItem('efc_pinh');
  $('adBox').innerHTML=(E.fb?'':'<p class="warn">لسه مفيش ربط بقاعدة بيانات. البيانات هتتحفظ على الجهاز ده بس.</p>')+(E.fb?'<label>الإيميل</label><input class="t" id="aem" type="email" dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(localStorage.getItem('efc_aem')||E.cfg.email||'')+'">':'')+'<label>'+(first?'اختار رقم سري':'الرقم السري')+'</label><input class="t" id="apin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="button" data-a="eye">👁 إظهار</button> <button class="btn pri" data-a="login">'+(first?'حفظ ودخول':'دخول')+'</button><div id="admsg"></div>'}
 function refreshLoad(){var f=window.__efcLoad;if(f)f()}
-function saveAll(){say('جاري الحفظ...');var D={lg:fromRows(A.D.lg),gr:fromRows(A.D.gr),ko:fromRows(A.D.ko),cfg:{open:A.CFG.open?1:0,ed:A.CFG.ed||''},ts:Date.now()};
+function saveAll(){say('جاري الحفظ...');var D={lg:fromRows(A.D.lg),gr:fromRows(A.D.gr),ko:fromRows(A.D.ko),cfg:(function(){var c={open:A.CFG.open?1:0,ed:A.CFG.ed||''};if(A.CFG.wz)c.wz=A.CFG.wz;return c})(),ts:Date.now()};
  function go(){return E.write(D,TOK)}
  return go().catch(function(c){if(E.fb&&(c===401||c===403)&&A.pin)return signIn(A.pin).then(go);throw c}).then(function(){return syncCt()}).then(function(sok){say('اتحفظ.'+(E.fb?'':' (على الجهاز ده بس)')+(sok===false?' لكن مزامنة أرقام الخصوم فشلت، دوس "مزامنة الكودات والأرقام" في التسجيل والأرقام.':''));refreshLoad();return 1}).catch(function(){say('الحفظ فشل. اتأكد من الاتصال أو من الصلاحيات.',1);return 0})}
 function save(tab){return saveAll()}
 function act(a){
  if(a==='login'){var pw=$('apin').value;if(!pw)return;var ae=$('aem');AEMAIL=ae?ae.value.trim().toLowerCase():'';if(E.fb&&!AEMAIL){$('admsg').innerHTML='<div class="er">اكتب الإيميل.</div>';return}$('admsg').innerHTML='<div class="sm">جاري الدخول...</div>';toast('جاري الدخول...','pg');var b2=liveBtn();if(b2&&Date.now()-LBT<1500&&(!BB||!BB.isConnected)){LB=null;setBusy(b2)}
-  function enter(){A.pin=pw;try{localStorage.setItem('efc_aem',AEMAIL)}catch(x){}return roleCheck().then(function(){return E.read()}).then(function(o){A.D={lg:toRows(arr(o.lg).map(arr)),gr:toRows(arr(o.gr).map(arr)),ko:toRows(arr(o.ko).map(arr))};A.CFG={open:(o.cfg&&(o.cfg.open===0||o.cfg.open==='0'))?0:1,ed:(o.cfg&&o.cfg.ed!=null)?String(o.cfg.ed):''};A.msg='';return loadPh().then(loadRs).then(function(){relBusy();var t=$('tst');if(t)t.className='';panel()})})}
+  function enter(){A.pin=pw;try{localStorage.setItem('efc_aem',AEMAIL)}catch(x){}return roleCheck().then(function(){return E.read()}).then(function(o){A.D={lg:toRows(arr(o.lg).map(arr)),gr:toRows(arr(o.gr).map(arr)),ko:toRows(arr(o.ko).map(arr))};A.CFG={open:(o.cfg&&(o.cfg.open===0||o.cfg.open==='0'))?0:1,ed:(o.cfg&&o.cfg.ed!=null)?String(o.cfg.ed):'',wz:(o.cfg&&o.cfg.wz)||null};A.msg='';return loadPh().then(loadRs).then(function(){relBusy();var t=$('tst');if(t)t.className='';panel()})})}
   function bad(m){A.pin='';$('admsg').innerHTML='<div class="er">'+m+'</div>';relBusy();toast('❌ '+String(m).replace(/<[^>]*>/g,''),'er')}
   if(E.fb){var tp=pw.trim();signIn(pw).catch(function(x){if(x==='pw'&&tp&&tp!==pw&&/INVALID_LOGIN|INVALID_PASSWORD/.test(SIERR)){pw=tp;return signIn(tp)}throw x}).then(enter).catch(function(x){bad(x==='role'?'الحساب ده موجود بس مش مضاف كمنظم. كلم المالك.':x==='pw'?siMsg()+(SIERR?' <span dir="ltr" class="sm">('+esc(SIERR)+')</span>':''):'مفيش اتصال بالإنترنت أو بـ Firebase. جرب تاني.')});return}
   sha(pw).then(function(h){var st=localStorage.getItem('efc_pinh');if(!st){localStorage.setItem('efc_pinh',h);return enter()}if(st===h)return enter();bad('الرقم السري غلط.')});return}
@@ -794,7 +850,7 @@ function act(a){
   G.forEach(function(g,i){fixtures(g,lg).forEach(function(R,ri){R.forEach(function(m){rows.push(mk(ns[i]||DLN[i]||('الدوري '+(i+1)),ri+1,m[0],m[1]))})})});
   A.P.lg=rows;$('pv1').innerHTML=G.map(function(g,i){return '<div class="grp"><h3>'+esc(ns[i]||DLN[i]||('الدوري '+(i+1)))+' ('+g.length+')</h3><div class="sm">'+g.map(esc).join('، ')+'</div></div>'}).join('')+'<div class="sm">'+rows.length+' مباراة.</div>';$('wr1').hidden=false;return}
  if(a==='wr1'){if(!A.P.lg)return;if(A.D.lg.length&&!confirm('ده هيمسح تاب الدوري الحالي بكل نتايجه. تكمل؟'))return;A.D.lg=A.P.lg;A.P.lg=null;saveAll().then(function(){panel()});return}
- if(a==='qual'){var q=qualify(num($('aq').value,32,2,256),num($('aqn').value,6,0,64));if(!q.length){alert('مفيش دوري متسجل');return}$('agn').value=q.join('\n');return}
+ if(a==='qual'){var Q0=num($('aq').value,32,2,256),q=qualify(Q0);if(!q.length){alert('مفيش دوري متسجل');return}var L0=byKey(A.D.lg).length;if(L0)$('aqn').value=Math.floor(Q0/L0);$('agn').value=q.join('\n');return}
  if(a==='draw2'){var n2=parse($('agn').value),g=num($('agc').value,8,1,32),l2=num($('agl').value,1,1,2);if(n2.length<2){alert('ضيف المتأهلين');return}if(g>n2.length)g=n2.length;
   var G2=deal(shuffle(n2),g),r2=[],ab='ABCDEFGHIJKLMNOPQRSTUVWXYZ';G2.forEach(function(x,i){var k='المجموعة '+(ab[i]||i+1);fixtures(x,l2).forEach(function(R,ri){R.forEach(function(m){r2.push(mk(k,ri+1,m[0],m[1]))})})});
   A.P.gr=r2;$('pv2').innerHTML=G2.map(function(x,i){return '<div class="grp"><h3>المجموعة '+(ab[i]||i+1)+'</h3><div class="sm">'+x.map(esc).join('، ')+'</div></div>'}).join('');$('wr2').hidden=false;return}
@@ -807,6 +863,7 @@ function act(a){
   saveAll().then(function(){say('اتغير في '+c+' مكان.')});return}}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#ad'))return;
  if(t.id==='adOpen'){login();return}
+ if(t.getAttribute('data-w')){wzDo(t);return}
  var at=t.getAttribute('data-at');if(at){if(window.__ldFlash)window.__ldFlash(350);A.tab=at;panel();return}
  var am=t.getAttribute('data-addm');
  if(am){var ak=$('am-k-'+am).value,aa=$('am-a-'+am).value.trim(),ab=$('am-b-'+am).value.trim();if(!aa||!ab||aa===ab){alert('اكتب اسمين مختلفين');return}var row=mk(ak,$('am-n-'+am).value||'1',aa,ab),idx=-1;A.D[am].forEach(function(m,i){if(m.k===ak)idx=i});A.D[am].splice(idx+1,0,row);var y2=window.scrollY;saveAll().then(function(){panel();window.scrollTo(0,y2)});return}
@@ -861,4 +918,12 @@ if(on&&!was){show('admin')}if(!on&&was){}}
 try{new MutationObserver(orgCheck).observe($('adBox'),{childList:true,subtree:true,attributes:true,characterData:true})}catch(e){}
 show(location.hash.slice(1)||'home');
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script></body></html>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=33;
+(function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var busy=0;
+function chk(){if(busy)return;busy=1;try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var EFC_BUILD=(\d+);/.exec(t||'');busy=0;if(!m)return;var n=+m[1];if(n<=EFC_BUILD)return;
+ var k='efc_rl',done=0;try{done=+sessionStorage.getItem(k)||0}catch(e){}if(done>=n)return;
+ var a=document.activeElement,ap=document.getElementById('adp');if((a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(ap&&ap.children.length))return;
+ try{sessionStorage.setItem(k,String(n))}catch(e){return}
+ location.replace(location.pathname+'?v='+n+location.hash)}).catch(function(){busy=0})}catch(e){busy=0}}
+setTimeout(chk,1500);var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>300000){hid=0;chk()}})})();
+</script></body></html>

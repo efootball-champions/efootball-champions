@@ -76,7 +76,8 @@ table.st th{color:var(--acc);font-weight:600}table.st td:nth-child(2){white-spac
 .pm .s{min-width:40px;text-align:center;border:1px solid var(--bd);border-radius:4px;background:var(--field);padding:0 6px}.pm .dt{color:var(--mute);font-size:12px;margin-inline-start:auto}
 .bd{font-size:12px;border-radius:999px;padding:1px 10px;border:1px solid var(--bd);color:var(--mute)}.bw{border-color:#2e9b57;color:#2e9b57}.bl2{border-color:#c0504d;color:#c0504d}.bt{border-color:var(--acc);color:var(--acc)}
 .ad .act{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.ad .act input[type=date]{min-height:34px;padding:2px 6px;border:1px solid var(--bd);border-radius:4px;background:var(--field);color:var(--fg);font:inherit;font-size:13px}
-.wa{color:var(--acc);font-weight:700;text-decoration:underline}.privnote{border:1px solid var(--acc);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}.rgf label.ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.rgf label.ck input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0}.rgf input.t,.rgf .tin{width:100%;box-sizing:border-box}.phr{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.phr span{flex:1 1 100px}.phr input{flex:1 1 140px}
+.wa{color:var(--acc);font-weight:700;text-decoration:underline}.privnote{border:1px solid var(--acc);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}
+.gcur{border:2px solid var(--acc);border-radius:10px;padding:12px;margin:10px 0}.gcur h3{margin:0 0 4px}.gcur .btn.big{display:block;width:100%;font-size:17px;padding:13px 10px;margin-top:10px}.gpath{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.gpath button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:18px;padding:7px 11px;cursor:pointer}.gpath button.on{border-color:var(--acc);font-weight:700}.gpath button.done{opacity:.85}.gpath button.wait{opacity:.5}.gin{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.gin .privnote{flex:1;min-width:130px;margin:0;text-align:center}.gin b{font-size:20px;display:block}.gfmt{opacity:.6}.rgf label.ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.rgf label.ck input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0}.rgf input.t,.rgf .tin{width:100%;box-sizing:border-box}.phr{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.phr span{flex:1 1 100px}.phr input{flex:1 1 140px}
 .ad .act .btn{margin:0;min-height:34px;padding:2px 10px;font-size:13px}
 .lab{display:none}.hero .sub{font-size:17px;margin-top:6px}
 nav .in{justify-content:space-between;align-items:center;min-height:52px}.ttl{font-weight:700;color:var(--acc);font-size:17px}
@@ -547,7 +548,7 @@ window.__efcLoad=load;load();setInterval(function(){if(!document.hidden)load()},
 </script><script>(function(){var b=document.getElementById("thm"),h=document.documentElement;function lab(){b.textContent=h.getAttribute("data-theme")==="light"?"الوضع الليلي":"الوضع النهاري"}
 b.addEventListener("click",function(){var n=h.getAttribute("data-theme")==="light"?"dark":"light";h.setAttribute("data-theme",n);try{localStorage.setItem("efc_theme",n)}catch(e){}lab()});lab()})();</script><script>/* ===== لوحة المنظم: لوحة المنظم: بتحفظ البيانات في Firebase (أو على الجهاز لو لسه مش متوصّل) ===== */
 (function(){
-var A={CFG:{open:1,ed:''},ADM:{},PH:{},PD:{},CODES:{},CL:{},RS:[],AG:{},pin:'',D:{lg:[],gr:[],ko:[]},P:{lg:null,gr:null},tab:'a1',msg:''},DLN=['الدوري الإنجليزي','الدوري الإيطالي','الدوري الإسباني','الدوري الفرنسي','الدوري الألماني','الدوري البرتغالي'];
+var A={CFG:{open:1,ed:''},ADM:{},PH:{},PD:{},CODES:{},CL:{},RS:[],AG:{},pin:'',D:{lg:[],gr:[],ko:[]},P:{lg:null,gr:null},tab:'a0',adv:0,gs:'',msg:''},DLN=['الدوري الإنجليزي','الدوري الإيطالي','الدوري الإسباني','الدوري الفرنسي','الدوري الألماني','الدوري البرتغالي'];
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var E=window.__efc,TOK='';
@@ -752,7 +753,7 @@ function cnt(n,l){return n*(n-1)/2*l}
 function wzOpts(k,o,cur){return '<div class="wzs">'+o.map(function(x){return '<button class="btn'+(String(cur)===String(x[0])?' pri':'')+'" data-w="set" data-k="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 var LEGS=[[1,'مباراة واحدة'],[2,'ذهاب وإياب']];
 function wzHtml(){var W=A.W,N=accNames().length,h='',st=W.st,back=st>0&&st<9?'<button class="btn" data-w="back">رجوع</button>':'',pr=(st>=1&&st<=7)?'<div class="wzp">خطوة '+st+' من 7</div>':'';
- if(st===0){h='<p>اللاعيبة المقبولين: <b>'+N+'</b></p><div class="grp"><h3>نظام عمر</h3><div class="sm">دوريات، بعدها 32 متأهل في 8 مجموعات، أول 16 في خروج المغلوب، وسوبر الأبطال بين أوائل الدوريات.</div></div>'+(N<4?'<p class="wzw">لازم يبقى فيه لاعيبة مقبولين الأول (من "التسجيل والأرقام").</p>':'<button class="btn pri" data-w="go">ابدأ</button>')}
+ if(st===0){h='<p>اللاعيبة المقبولين: <b>'+N+'</b></p><h4>اختار نظام البطولة</h4><div class="grp"><h3>نظام عمر</h3><div class="sm">دوريات، بعدها 32 متأهل في 8 مجموعات، أول 16 في خروج المغلوب، وسوبر الأبطال بين أوائل الدوريات.</div>'+(N<4?'<p class="wzw">محتاج 4 لاعيبة مقبولين على الأقل عشان تبدأ (عندك '+N+'). اقبل طلبات التسجيل من "التسجيل والأرقام"، وبعدين ارجع هنا.</p><button class="btn pri" disabled>اختار نظام عمر</button>':'<button class="btn pri" data-w="go">اختار نظام عمر</button>')+'</div><div class="grp gfmt"><h3>نظام يوسف أحمد</h3><div class="sm">قريباً</div><button class="btn" disabled>قريباً</button></div>'}
  else if(st===1){var L=W.L,k=Math.floor(32/L),m=32-k*L,sz=sizes(N,L),mn=Math.min.apply(null,sz);
   h='<h4>عدد الدوريات</h4>'+wzOpts('L',[[3,'3'],[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8']],W.L)+'<div class="row"><div><label>رقم تاني</label><input class="t" id="wzl" type="number" inputmode="numeric" min="1" max="32" value="'+L+'"></div><div><button class="btn" data-w="Lc">تمام</button></div></div>'+
   '<p class="sm">'+N+' لاعب على '+L+' دوريات: '+sz.join('، ')+' لاعب في الدوري.<br>المتأهلين 32: أول '+k+' من كل دوري'+(m>0?' + أحسن '+m+' من المركز '+(k+1):'')+'.</p>'+
@@ -763,7 +764,7 @@ function wzHtml(){var W=A.W,N=accNames().length,h='',st=W.st,back=st>0&&st<9?'<b
  else if(st===5)h='<h4>سوبر الأبطال</h4><p class="sm">دوري بين أوائل الدوريات، بيبدأ لما الدوري يخلص ويتلعب جنب دوري الأبطال.</p>'+wzOpts('sp',[[0,'من غير سوبر'],[1,'الأوائل بس'],[2,'أول اتنين من كل دوري']],W.sp);
  else if(st===6)h='<h4>نظام مباريات السوبر</h4>'+wzOpts('sg',LEGS,W.sg);
  else if(st===7){var sz2=sizes(N,W.L),lm=0;sz2.forEach(function(n){lm+=cnt(n,W.lg)});var sn=W.sp?W.L*W.sp:0;
-  h='<h4>ملخص</h4><div class="sm">اللاعيبة: '+N+'<br>الدوريات: '+W.L+' ('+sz2.join('، ')+') ، '+(W.lg===2?'ذهاب وإياب':'مباراة واحدة')+'، '+lm+' مباراة<br>المجموعات: 8 × 4، '+(W.gg===2?'ذهاب وإياب':'مباراة واحدة')+', '+(8*cnt(4,W.gg))+' مباراة<br>خروج المغلوب: أول 16، '+(W.kg===2?'ذهاب وإياب':'مباراة واحدة')+'<br>السوبر: '+(W.sp?(W.sp===1?'الأوائل بس':'أول اتنين من كل دوري')+' ('+sn+' لاعب)، '+(W.sg===2?'ذهاب وإياب':'مباراة واحدة'):'من غير سوبر')+'</div><p class="sm">الدوري بيتعمل بالقرعة دلوقتي. اختيارات المجموعات وخروج المغلوب والسوبر بتتسجل ومش بتتطبق غير لما المراحل دي تتضاف.</p><button class="btn pri" data-w="draw">اعمل قرعة</button>'}
+  h='<h4>ملخص</h4><div class="sm">اللاعيبة: '+N+'<br>الدوريات: '+W.L+' ('+sz2.join('، ')+') ، '+(W.lg===2?'ذهاب وإياب':'مباراة واحدة')+'، '+lm+' مباراة<br>المجموعات: 8 × 4، '+(W.gg===2?'ذهاب وإياب':'مباراة واحدة')+', '+(8*cnt(4,W.gg))+' مباراة<br>خروج المغلوب: أول 16، '+(W.kg===2?'ذهاب وإياب':'مباراة واحدة')+'<br>السوبر: '+(W.sp?(W.sp===1?'الأوائل بس':'أول اتنين من كل دوري')+' ('+sn+' لاعب)، '+(W.sg===2?'ذهاب وإياب':'مباراة واحدة'):'من غير سوبر')+'</div><p class="sm">الدوري بيتعمل بالقرعة دلوقتي. باقي المراحل بتظهر لك واحدة واحدة في صفحة "البطولة" لما اللي قبلها يخلص. (ذهاب وإياب في خروج المغلوب لسه مش متطبق.)</p><button class="btn pri" data-w="draw">اعمل قرعة</button>'}
  else if(st===8&&A.WP){h='<h4>القرعة (معاينة)</h4>'+A.WP.G.map(function(g,i){return '<div class="grp"><h3>'+esc(lgName(i))+' ('+g.length+')</h3><div class="sm">'+g.map(esc).join('، ')+'</div></div>'}).join('')+'<div class="sm">'+A.WP.rows.length+' مباراة.</div><button class="btn" data-w="draw">اعمل قرعة تاني</button> <button class="btn pri" data-w="save">احفظ البطولة</button>'}
  return pr+h+(st>0?'<div class="wzs">'+back+'</div>':'')}
 function wzPaint(){var e=$('wz');if(e)e.innerHTML=wzHtml()}
@@ -775,7 +776,7 @@ function wzDo(t){var w=t.getAttribute('data-w'),W=A.W,N=accNames().length;
  else if(w==='draw'){if(N<W.L*2||N<4){alert('عدد اللاعيبة قليل على '+W.L+' دوريات. كل دوري محتاج لاعبين على الأقل.');return}
   var G=deal(shuffle(accNames()),W.L),rows=[];G.forEach(function(g,i){fixtures(g,W.lg).forEach(function(R,ri){R.forEach(function(m){rows.push(mk(lgName(i),ri+1,m[0],m[1]))})})});A.WP={G:G,rows:rows};W.st=8}
  else if(w==='save'){if(!A.WP)return;if(A.D.lg.length&&!confirm('ده هيمسح تاب الدوري الحالي بكل نتايجه. تكمل؟'))return;
-  A.D.lg=A.WP.rows;A.CFG.wz={v:1,f:'omar',L:W.L,lg:W.lg,gg:W.gg,kg:W.kg,sp:W.sp,sg:W.sg};A.WP=null;A.W=JSON.parse(JSON.stringify(WD));saveAll().then(function(){panel()});return}
+  A.D.lg=A.WP.rows;A.CFG.wz={v:1,f:'omar',L:W.L,lg:W.lg,gg:W.gg,kg:W.kg,sp:W.sp,sg:W.sg};A.WP=null;A.W=JSON.parse(JSON.stringify(WD));A.gs='lg';A.tab='a0';saveAll().then(function(){panel()});return}
  wzPaint()}
 function superPane(){var has=A.ST&&A.ST.sup,wz=A.CFG.wz,lgs=A.D.lg.filter(function(m){return m.a&&m.b}),fin=doneRows(lgs),L=byKey(A.D.lg),h='<h4>السوبر (دوري أبطال الدوريات)</h4><p class="sm">دوري بين أبطال الدوريات. بيبدأ بعد ما دور الدوري يخلص، وبيتلعب جنب مرحلة الأبطال. (ده إضافة في الموقع مش من قواعد البطولة.)</p>';
  if(!L.length)return h+'<p class="sm">مفيش دوري متسجل لسه. ابدأ البطولة الأول.</p>';
@@ -785,7 +786,44 @@ function superPane(){var has=A.ST&&A.ST.sup,wz=A.CFG.wz,lgs=A.D.lg.filter(functi
  if(has)h+='<h4>نتايج السوبر</h4>'+resList('sup')+(isOwner()?'<div class="act"><button class="btn dn" data-a="su0">احذف السوبر</button></div>':'');
  return h}
 function superNames(top){var out=[];byKey(A.D.lg).forEach(function(ms){stand(ms).slice(0,top).forEach(function(r){out.push(r.n)})});return out}
-function pane(t){if((t==='a7'||t==='a9')&&!isOwner())t='a1';
+function gOk(m){return m.a&&m.b}
+function gInfo(rs){var v=rs.filter(gOk),p=v.filter(rkOk).length;return{n:v.length,p:p,done:v.length>0&&p===v.length}}
+function gChamp(){var K=A.D.ko;if(!K.length)return '';var l=K[K.length-1];return l.a&&l.b&&rkOk(l)?kw(l):''}
+function gStages(){var wz=A.CFG.wz||{},L=gInfo(A.D.lg),G=gInfo(A.D.gr),K=gInfo(A.D.ko),S=(A.ST&&A.ST.sup)?gInfo(A.D.sup||[]):null,ch=gChamp(),o=[];
+ function inf(x,e){return x.n?(x.p+' من '+x.n+' مباراة'):e}
+ o.push({id:'lg',n:'الدوري',s:!L.n?'wait':L.done?'done':'cur',i:inf(L,'لسه ما اتعملش')});
+ o.push({id:'gr',n:'المجموعات',s:G.n?(G.done?'done':'cur'):(L.done?'ready':'wait'),i:inf(G,'بعد الدوري')});
+ o.push({id:'ko',n:'خروج المغلوب',s:K.n?(K.done?'done':'cur'):(G.done?'ready':'wait'),i:inf(K,'بعد المجموعات')});
+ if(wz.sp||S)o.push({id:'sup',n:'السوبر',s:S?(S.done?'done':'cur'):(L.done?'ready':'wait'),i:S?inf(S,''):'بعد الدوري',side:1});
+ o.push({id:'ch',n:'البطل',s:ch?'done':'wait',i:ch});return o}
+function gTable(ms){var R=stand(ms);return '<div class="wrap"><table class="st"><tr><th>#</th><th>اللاعب</th><th>لعب</th><th>فرق</th><th>نقاط</th></tr>'+R.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td>'+r.p+'</td><td>'+(r.gf-r.ga)+'</td><td>'+r.pts+'</td></tr>'}).join('')+'</table></div>'}
+function gDetail(id,S){var wz=A.CFG.wz||{},h='<div id="gdet">';
+ if(id==='ch'){var c=gChamp();return h+'<h4>البطل</h4>'+(c?'<div class="gcur"><h3>🏆 '+esc(c)+'</h3><div class="sm">اتحسم في النهائي. من "كروت للنشر" تقدر تعمل كارت البطل.</div></div>':'<p class="sm">البطل بيظهر هنا لما النهائي يخلص.</p>')+'</div>'}
+ h+='<h4>'+esc(TN[id]||id)+'</h4>';
+ if(id==='lg')h+=byKey(A.D.lg).map(function(ms){return '<details class="fx"><summary>جدول '+esc(ms[0].k)+'</summary>'+gTable(ms)+'</details>'}).join('');
+ if(id==='gr')h+=bigAdmin();
+ if(id==='sup'&&A.D.sup&&A.D.sup.length)h+=gTable(A.D.sup.filter(gOk));
+ if(id==='ko'&&wz.kg===2)h+='<p class="sm">اخترت ذهاب وإياب لخروج المغلوب، بس ده لسه مش متطبق. دلوقتي كل دور بمباراة واحدة.</p>';
+ h+='<h4>النتايج</h4>'+resList(id);
+ if(id==='sup'&&isOwner())h+='<div class="act"><button class="btn dn" data-a="su0">احذف السوبر</button></div>';
+ return h+'</div>'}
+function homePane(){var wz=A.CFG.wz||{},S=gStages(),main=S.filter(function(x){return !x.side&&x.id!=='ch'}),cur=null,sup=S.filter(function(x){return x.id==='sup'})[0],ch=S[S.length-1],h='';
+ var inbox=[A.RS.length,Object.keys(A.PD||{}).length+agList(0).length,clList().length];
+ if(main[0].s==='wait'){return '<div class="gcur"><h3>مفيش بطولة شغالة دلوقتي</h3><div class="sm">ابدأ بطولة جديدة: تختار النظام وبعدين الموقع بيمشيك خطوة خطوة.</div><button class="btn pri big" data-at="a11">إنشاء بطولة</button></div>'+gInbox(inbox)+'<p class="sm">عندك بطولة قديمة بدون إعدادات؟ تلاقيها في "متقدم".</p>'}
+ main.forEach(function(x){if(!cur&&x.s!=='done')cur=x});
+ var gs=A.gs&&S.some(function(x){return x.id===A.gs})?A.gs:(cur?cur.id:'ch');
+ h+='<h4>'+(wz.f==='omar'?'بطولة نظام عمر':'البطولة')+(A.CFG.ed?' رقم '+esc(A.CFG.ed):'')+'</h4>';
+ if(!cur){var c=ch.i;h+='<div class="gcur"><h3>'+(c?'🏆 البطل: '+esc(c):'خروج المغلوب خلص')+'</h3><div class="sm">'+(c?'البطولة خلصت. من "كروت للنشر" تعمل كارت البطل، ومن "نهاية البطولة" (للمالك) تبدأ التالية.':'سجل نتيجة النهائي وحدد الفايز (ركلات الترجيح لو تعادل).')+'</div></div>'}
+ else{var G={lg:{n:'الدوري'},gr:{n:'قرعة المجموعات'},ko:{n:'خروج المغلوب (أول 16)'}}[cur.id],msg,btn,sec='';
+  if(cur.id==='lg'){msg='اللاعيبة بيلعبوا. '+cur.i+'.';btn='<button class="btn pri big" data-gv="lg">كمّل نتايج الدوري</button>';if(S[0].i){sec='<div class="act"><button class="btn" data-a="g_grp">ابدأ المجموعات قبل ما الدوري يخلص</button></div>'}}
+  else if(cur.id==='gr'){if(cur.s==='ready'){msg='الدوري خلص. جاهز للمجموعات: 32 متأهل في 8 مجموعات (قرعة بالأوعية، ومفيش اتنين من نفس الدوري في مجموعة).'+(wz.gg===2?' ذهاب وإياب.':' مباراة واحدة.');btn='<button class="btn pri big" data-a="g_grp">اعمل قرعة المجموعات</button>'}else{msg='المجموعات شغالة. '+cur.i+'.';btn='<button class="btn pri big" data-gv="gr">كمّل نتايج المجموعات</button>'}}
+  else{if(cur.s==='ready'){msg='المجموعات خلصت. أول 16 من الجدول الكبير بيدخلوا خروج المغلوب (1 ضد 16، 8 ضد 9...).';btn='<button class="btn pri big" data-a="g_ko">ابدأ خروج المغلوب</button>'}else{msg='خروج المغلوب شغال. '+cur.i+'.';btn='<button class="btn pri big" data-gv="ko">كمّل نتايج خروج المغلوب</button>'}}
+  h+='<div class="gcur"><div class="sm">المرحلة الحالية</div><h3>'+esc(cur.id==='gr'&&cur.s==='ready'?'قرعة المجموعات':cur.id==='ko'&&cur.s==='ready'?'بداية خروج المغلوب':cur.n)+'</h3><div class="sm">'+msg+'</div>'+btn+sec+'</div>'}
+ h+='<div class="gpath">'+S.map(function(x,i){var ic={done:'✅',cur:'▶️',ready:'⏳',wait:'⚪'}[x.s];return '<button class="'+(x.s==='done'?'done':x.s==='wait'?'wait':'')+(gs===x.id?' on':'')+'" data-gv="'+x.id+'">'+ic+' '+esc(x.n)+(x.i&&x.id!=='ch'?' <span class="sm">('+esc(x.i)+')</span>':'')+'</button>'}).join('')+'</div>';
+ if(sup&&sup.s==='ready')h+='<div class="privnote"><b>السوبر جاهز.</b> '+(wz.sp===2?'أول اتنين من كل دوري':'أبطال الدوريات')+'، '+(wz.sg===2?'ذهاب وإياب':'مباراة واحدة')+'. بيتلعب جنب باقي المراحل. (إضافة في الموقع مش من قواعد البطولة.)<div class="act"><button class="btn pri" data-a="g_sup">اعمل السوبر</button></div></div>';
+ return h+gInbox(inbox)+gDetail(gs,S)}
+function gInbox(c){return '<div class="gin"><div class="privnote"><b>'+c[0]+'</b>نتايج مستنية<div class="act"><button class="btn" data-at="a6">افتح</button></div></div><div class="privnote"><b>'+c[1]+'</b>طلبات تسجيل<div class="act"><button class="btn" data-at="a5">افتح</button></div></div><div class="privnote"><b>'+c[2]+'</b>طلبات كود<div class="act"><button class="btn" data-at="a5">افتح</button></div></div></div>'}
+function pane(t){if((t==='a7'||t==='a9')&&!isOwner())t='a0';
  if(t==='a9')return adminsPane();
  if(t==='a1')return '<h4>ابدأ بطولة جديدة</h4><div id="wz" class="privnote">'+wzHtml()+'</div><details class="fx"><summary>إدخال يدوي (الطريقة القديمة)</summary><h4>قرعة الدوري</h4><label>أسماء اللاعبين (اسم في كل سطر)</label><textarea id="an"></textarea><div class="row"><div><label>عدد الدوريات</label><input class="t" id="alc" type="number" inputmode="numeric" value="5" min="1" max="12"></div><div><label>نظام المباريات</label>'+legsSel('alg')+'</div></div><div id="alns">'+names(5)+'</div><button class="btn" data-a="draw1">اعمل القرعة (معاينة)</button><div id="pv1"></div><button class="btn pri" data-a="wr1" hidden id="wr1">احفظ (يمسح تاب الدوري الحالي)</button></details><h4>نتايج الدوري</h4>'+resList('lg');
  if(t==='a2')return gpBox()+bigAdmin()+'<details class="fx"><summary>إدخال يدوي (الطريقة القديمة)</summary><h4>قرعة المجموعات</h4><div class="row"><div><label>عدد المتأهلين</label><input class="t" id="aq" type="number" inputmode="numeric" value="32"></div><div><label>الأوائل من كل دوري</label><input class="t" id="aqn" type="number" inputmode="numeric" value="6"></div></div><button class="btn" data-a="qual">هات المتأهلين من الدوري</button><label>أسماء المتأهلين (تقدر تعدلها)</label><textarea id="agn"></textarea><div class="row"><div><label>عدد المجموعات</label><input class="t" id="agc" type="number" inputmode="numeric" value="8" min="1" max="32"></div><div><label>نظام المباريات</label>'+legsSel('agl')+'</div></div><button class="btn" data-a="draw2">اعمل القرعة (معاينة)</button><div id="pv2"></div><button class="btn pri" data-a="wr2" hidden id="wr2">احفظ (يمسح تاب المجموعات الحالي)</button></details><h4>نتايج المجموعات</h4>'+resList('gr');
@@ -795,6 +833,8 @@ function pane(t){if((t==='a7'||t==='a9')&&!isOwner())t='a1';
  if(t==='a7')return wipePane();
  if(t==='a8')return cardPane();
  if(t==='a10')return superPane();
+ if(t==='a0')return homePane();
+ if(t==='a11')return '<h4>إنشاء بطولة</h4><div id="wz" class="privnote">'+wzHtml()+'</div>';
  return '<h4>تصحيح اسم لاعب</h4><label>الاسم القديم</label><input class="t" id="ro"><label>الاسم الجديد</label><input class="t" id="rnw"><button class="btn pri" data-a="ren">غيّر في كل التابات</button>'}
 function cfgBox(){var o=A.CFG.open;return '<div class="privnote"><b>حالة البطولة: '+(o?'التسجيل مفتوح':'البطولة بدأت')+'</b><div class="sm">'+(o?'الزوار بيشوفوا شاشة التسجيل الأول.':'فورم التسجيل مخفي والزوار بيدخلوا على النتايج على طول.')+'</div><label class="sm" for="cfed" style="display:block">رقم البطولة</label><input class="t" id="cfed" inputmode="numeric" value="'+esc(A.CFG.ed||'')+'"><div class="act"><button class="btn'+(o?' pri':'')+'" data-mode="1">التسجيل مفتوح</button><button class="btn'+(o?'':' pri')+'" data-mode="0">البطولة بدأت</button><button class="btn" data-mode="k">احفظ الرقم بس</button></div></div>'}
 function setCfg(v){A.CFG.ed=($('cfed').value||'').trim();if(v==='1')A.CFG.open=1;else if(v==='0')A.CFG.open=0;var y=window.scrollY;saveAll().then(function(){panel();window.scrollTo(0,y)})}
@@ -865,8 +905,10 @@ function cardRender(){if(window.__ldFlash)window.__ldFlash(800);var S=cdRead(),o
  var im=cdLogo();var gg=function(){fl().then(go)};if(im&&!im.complete)im.onload=gg;else gg()}
 function cdFull(i){var d=document.createElement('div');d.id='cdfs';d.innerHTML='<img src="'+CDIMG[i]+'" alt="">';d.onclick=function(){d.remove()};document.body.appendChild(d)}
 function orgWel(){var n=pendCount()+A.RS.length;return '<div class="privnote" id="orgwel"><b>أهلاً بيك يا '+(isOwner()?'مالك':'منظم')+' 👋</b><div class="sm">كله جاهز قدامك. شوف طلبات التسجيل والنتايج المبعوتة، وربنا يوفقك في البطولة.'+(n?'<br><b>عندك '+n+' '+(n>10?'طلب':n>2?'طلبات':'طلب')+' مستنية مراجعتك.</b>':'')+'</div></div>'}
-function panel(){var T=[['a1','الدوري'],['a2','المجموعات'],['a3','خروج المغلوب'],['a6','النتايج المبعوتة'+bdg(A.RS.length)],['a5','التسجيل والأرقام'+bdg(pendCount())],['a4','تصحيح اسم'],['a8','كروت للنشر'],['a10','السوبر']].concat(isOwner()?[['a9','المنظمين'],['a7','نهاية البطولة']]:[]);
- $('adBox').innerHTML=orgWel()+cfgBox()+stageBanner()+(A.RS.length&&A.tab!=='a6'?'<div class="privnote"><b>فيه '+A.RS.length+' نتيجة مستنية مراجعتك.</b><div class="act"><button class="btn pri" data-at="a6">افتح النتايج المبعوتة</button></div></div>':'')+'<div class="tabs" id="adtabs">'+T.map(function(x){return '<button class="tab'+(A.tab===x[0]?' on':'')+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div id="admsg">'+A.msg+'</div><div id="adp">'+pane(A.tab)+'</div><hr><button class="btn dn" data-a="out">خروج</button>';if(A.tab==='a6')loadShots();if(A.tab==='a8')cardRender()}
+var ADVT=[['a1','الدوري'],['a2','المجموعات'],['a3','خروج المغلوب'],['a10','السوبر']];
+function isAdv(t){return ADVT.some(function(x){return x[0]===t})}
+function panel(){if(isAdv(A.tab))A.adv=1;var T=[['a0','البطولة'],['a11','إنشاء بطولة'],['a6','النتايج المبعوتة'+bdg(A.RS.length)],['a5','التسجيل والأرقام'+bdg(pendCount())],['a8','كروت للنشر'],['a4','تصحيح اسم']].concat(isOwner()?[['a9','المنظمين'],['a7','نهاية البطولة']]:[]).concat([['adv','متقدم '+(A.adv?'▲':'▼')]]);
+ $('adBox').innerHTML=orgWel()+cfgBox()+(isAdv(A.tab)?stageBanner():'')+(A.RS.length&&A.tab!=='a6'&&A.tab!=='a0'?'<div class="privnote"><b>فيه '+A.RS.length+' نتيجة مستنية مراجعتك.</b><div class="act"><button class="btn pri" data-at="a6">افتح النتايج المبعوتة</button></div></div>':'')+'<div class="tabs" id="adtabs">'+T.map(function(x){return '<button class="tab'+(A.tab===x[0]?' on':'')+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+(A.adv?'<div class="tabs" id="advtabs">'+ADVT.map(function(x){return '<button class="tab'+(A.tab===x[0]?' on':'')+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><p class="sm">الشاشات القديمة. بتشتغل على نفس البيانات، ومتاحة لو احتجت تعدل حاجة بإيدك.</p>':'')+'<div id="admsg">'+A.msg+'</div><div id="adp">'+pane(A.tab)+'</div><hr><button class="btn dn" data-a="out">خروج</button>';if(A.tab==='a6')loadShots();if(A.tab==='a8')cardRender()}
 function login(){$('adBox').hidden=false;var first=!E.fb&&!localStorage.getItem('efc_pinh');
  $('adBox').innerHTML=(E.fb?'':'<p class="warn">لسه مفيش ربط بقاعدة بيانات. البيانات هتتحفظ على الجهاز ده بس.</p>')+(E.fb?'<label>الإيميل</label><input class="t" id="aem" type="email" dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(localStorage.getItem('efc_aem')||E.cfg.email||'')+'">':'')+'<label>'+(first?'اختار رقم سري':'الرقم السري')+'</label><input class="t" id="apin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="button" data-a="eye">👁 إظهار</button> <button class="btn pri" data-a="login">'+(first?'حفظ ودخول':'دخول')+'</button><div id="admsg"></div>'}
 function refreshLoad(){var f=window.__efcLoad;if(f)f()}
@@ -889,6 +931,17 @@ function act(a){
   if(A.ST&&A.ST.sup&&!confirm('ده هيمسح السوبر الحالي بنتايجه. تكمل؟'))return;if(!doneRows(A.D.lg.filter(function(m){return m.a&&m.b}))&&!confirm('الدوري لسه ما خلصش. التأهل هيتحسب على الجداول الحالية. تكمل؟'))return;
   var rw=[];fixtures(nm,lgx).forEach(function(R,ri){R.forEach(function(m){rw.push(mk('السوبر',ri+1,m[0],m[1]))})});A.ST=A.ST||{};A.ST.sup={t:'rr',n:'السوبر'};TN.sup='السوبر';A.D.sup=rw;saveAll().then(function(){panel()});return}
  if(a==='su0'){if(!isOwner())return;if(!confirm('هتحذف السوبر ونتايجه. تكمل؟'))return;delete A.ST.sup;delete A.D.sup;saveAll().then(function(){return fbDel('rs/sup')}).then(function(){return fbDel('shots/sup')}).then(function(){A.RS=A.RS.filter(function(r){return r.t!=='sup'});panel()}).catch(function(){panel()});return}
+ if(a==='g_grp'){var mt=qualMeta(32);if(mt.length<4){alert('مفيش متأهلين كفاية. اتأكد إن الدوري متسجل.');return}var GN=Math.min(8,mt.length),lgm=A.D.lg.filter(gOk),lgl=A.CFG.wz&&A.CFG.wz.gg===2?2:1;
+  if(!confirm((doneRows(lgm)?'':'الدوري لسه ما خلصش. القرعة هتتحسب على الجداول الحالية.\n')+'هتعمل قرعة المجموعات: '+mt.length+' متأهل في '+GN+' مجموعات'+(A.D.gr.length?' (ده هيمسح المجموعات الحالية بنتايجها)':'')+'. تكمل؟'))return;
+  var dr=potDraw(mt,GN),ab='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rw=[];dr.G.forEach(function(g,i){fixtures(g.map(function(x){return x.n}),lgl).forEach(function(R,ri){R.forEach(function(m){rw.push(mk('المجموعة '+(ab[i]||i+1),ri+1,m[0],m[1]))})})});
+  A.D.gr=rw;A.gs='gr';saveAll().then(function(){panel()});return}
+ if(a==='g_ko'){var br=bigRows(A.D.gr.filter(gOk)).slice(0,16);if(br.length<16){alert('محتاج 16 لاعب على الأقل في المجموعات.');return}
+  if(!confirm('هتبدأ خروج المغلوب بأول 16 من الجدول الكبير'+(A.D.ko.length?' (ده هيمسح الحالي)':'')+'. تكمل؟'))return;
+  var ord=SEED.map(function(i){return br[i-1].n}),rk=[],mm=8,ii;for(ii=0;ii<mm;ii++)rk.push(mk(rn(mm),ii+1,ord[2*ii],ord[2*ii+1]));for(var ss=mm/2;ss>=1;ss/=2)for(ii=0;ii<ss;ii++)rk.push(mk(rn(ss),ii+1,'',''));
+  A.D.ko=rk;A.gs='ko';saveAll().then(function(){panel()});return}
+ if(a==='g_sup'){var wzx=A.CFG.wz||{},nm2=superNames(wzx.sp===2?2:1);if(nm2.length<2){alert('مفيش لاعبين كفاية للسوبر.');return}
+  if(!confirm('هتعمل السوبر ('+nm2.length+' لاعب'+(doneRows(A.D.lg.filter(gOk))?'':'، والدوري لسه ما خلصش فالتأهل على الجداول الحالية')+'). تكمل؟'))return;
+  var rw2=[];fixtures(nm2,wzx.sg===2?2:1).forEach(function(R,ri){R.forEach(function(m){rw2.push(mk('السوبر',ri+1,m[0],m[1]))})});A.ST=A.ST||{};A.ST.sup={t:'rr',n:'السوبر'};TN.sup='السوبر';A.D.sup=rw2;A.gs='sup';saveAll().then(function(){panel()});return}
  if(a==='draw1'){var n=parse($('an').value),L=num($('alc').value,5,1,12),lg=num($('alg').value,1,1,2);if(n.length<2){alert('ضيف لاعبين');return}if(L>n.length)L=n.length;
   var ns=[].map.call(document.querySelectorAll('[data-ln]'),function(e){return e.value.trim()}),G=deal(shuffle(n),L),rows=[];
   G.forEach(function(g,i){fixtures(g,lg).forEach(function(R,ri){R.forEach(function(m){rows.push(mk(ns[i]||DLN[i]||('الدوري '+(i+1)),ri+1,m[0],m[1]))})})});
@@ -916,7 +969,8 @@ function act(a){
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#ad'))return;
  if(t.id==='adOpen'){login();return}
  if(t.getAttribute('data-w')){wzDo(t);return}
- var at=t.getAttribute('data-at');if(at){if(window.__ldFlash)window.__ldFlash(350);A.tab=at;panel();return}
+ var gv=t.getAttribute('data-gv');if(gv){A.gs=gv;A.tab='a0';panel();var gd=$('gdet');if(gd&&gd.scrollIntoView)gd.scrollIntoView();return}
+ var at=t.getAttribute('data-at');if(at==='adv'){A.adv=A.adv?0:1;if(!A.adv&&isAdv(A.tab))A.tab='a0';panel();return}if(at){if(window.__ldFlash)window.__ldFlash(350);A.tab=at;panel();return}
  var am=t.getAttribute('data-addm');
  if(am){var ak=$('am-k-'+am).value,aa=$('am-a-'+am).value.trim(),ab=$('am-b-'+am).value.trim();if(!aa||!ab||aa===ab){alert('اكتب اسمين مختلفين');return}var row=mk(ak,$('am-n-'+am).value||'1',aa,ab),idx=-1;A.D[am].forEach(function(m,i){if(m.k===ak)idx=i});A.D[am].splice(idx+1,0,row);var y2=window.scrollY;saveAll().then(function(){panel();window.scrollTo(0,y2)});return}
  var cl=t.getAttribute('data-clr'),dl=t.getAttribute('data-del');
@@ -970,7 +1024,7 @@ if(on&&!was){show('admin')}if(!on&&was){}}
 try{new MutationObserver(orgCheck).observe($('adBox'),{childList:true,subtree:true,attributes:true,characterData:true})}catch(e){}
 show(location.hash.slice(1)||'home');
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=35;
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}});</script><script>var EFC_BUILD=36;
 (function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var busy=0;
 function chk(){if(busy)return;busy=1;try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var EFC_BUILD=(\d+);/.exec(t||'');busy=0;if(!m)return;var n=+m[1];if(n<=EFC_BUILD)return;
  var k='efc_rl',done=0;try{done=+sessionStorage.getItem(k)||0}catch(e){}if(done>=n)return;
